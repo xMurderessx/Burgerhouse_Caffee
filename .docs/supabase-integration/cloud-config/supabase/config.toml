@@ -1,0 +1,6 @@
+# Configuración parcial: las propiedades omitidas se conservan en Cloud.
+project_id = "burgerhaus-cafe-local-auth"
+
+[auth]
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["http://127.0.0.1:3000/Usuario/login.html?recovery=1", "http://localhost:3000/Usuario/login.html?recovery=1", "http://127.0.0.1:3000/index.html", "http://localhost:3000", "http://localhost:3000/index.html"]

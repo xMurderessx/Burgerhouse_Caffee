@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	if (form) {
 		form.addEventListener('submit', (event) => {
 			event.preventDefault();
-			feedback.textContent = 'Thanks! Your report has been submitted.';
+			feedback.textContent = 'No se ha enviado: falta configurar el canal de soporte del negocio. Puedes conservar el texto para enviarlo por el canal oficial.';
 			form.reset();
 			fileName.textContent = '';
 		});

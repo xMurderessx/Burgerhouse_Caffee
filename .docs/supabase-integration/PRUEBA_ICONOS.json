@@ -1,0 +1,27 @@
+{
+  "version": "6.5.1",
+  "licencia": "Font Awesome Free; LICENSE.txt distribuido",
+  "clases": [
+    "solid",
+    "moon",
+    "sun",
+    "facebook-f",
+    "lg",
+    "instagram",
+    "fire",
+    "motorcycle",
+    "cart-shopping",
+    "twitter",
+    "envelope",
+    "lock",
+    "headset",
+    "camera",
+    "check",
+    "fire-burner",
+    "house",
+    "regular",
+    "user",
+    "location-dot"
+  ],
+  "sinSelector": []
+}

@@ -1,0 +1,5 @@
+# Solo compra como invitado. No modifica Confirm Email ni políticas RLS.
+project_id = "burgerhaus-guest-checkout"
+
+[auth]
+enable_anonymous_sign_ins = true

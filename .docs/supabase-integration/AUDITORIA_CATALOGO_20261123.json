@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-11-23T22:27:46.722Z",
+  "source": "Supabase real + Edge con almacenamiento nuevo",
+  "catalogCount": 14,
+  "displayedCards": 8,
+  "namesAndPricesMatch": true,
+  "cartRealProductIds": true,
+  "increase": true,
+  "decrease": true,
+  "remove": true,
+  "columns": [
+    "id_producto",
+    "nombre",
+    "precio_catalogo"
+  ],
+  "note": "Sin checkout ni escrituras en Supabase; no se infiere stock de la existencia de productos."
+}

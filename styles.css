@@ -207,3 +207,34 @@ dialog.modal::backdrop { background-color: rgba(0, 0, 0, 0.7); }
 .footer__section ul li { margin-bottom: 0.5rem; }
 .footer__social { display: flex; gap: 15px; margin-top: 1rem; }
 .footer__bottom { padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--border-color); font-size: 0.9rem; opacity: 0.8; }
+[hidden] { display: none !important; }
+.nav__link i { width: 1.1em; text-align: center; margin-right: .2rem; }
+button:disabled { opacity: .6; cursor: wait; }
+@media(max-width:700px){.header__logo{font-size:1.05rem}.header__actions{gap:.5rem}.header__actions .btn{font-size:.7rem;padding:.4rem;max-width:5rem}.nav.active{max-height:420px}}
+body.dark-mode .order-card,body.dark-mode .status-card,body.dark-mode .support-card,body.dark-mode .auth-container{background:var(--white);color:var(--text-color)}
+
+/* Navegación por pictogramas: el alcance se limita al encabezado. */
+.header { background:#20252b; color:#f4f4f4; }
+.header .header__logo { color:#fff; white-space:nowrap; }
+.header .header__actions { gap:.6rem; }
+.header .nav__list { gap:.6rem; align-items:center; }
+.header .header-icon { position:relative; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; flex:0 0 44px; padding:0; border:0; border-radius:9px; background:transparent; color:#eee; font-size:1.2rem; cursor:pointer; text-decoration:none; }
+.header .header-icon i { margin:0; width:auto; }
+.header .header-icon:hover,.header .header-icon[aria-current] { color:#e67e22; background:#ffffff0d; }
+.header .header-icon:focus-visible,.header__logo:focus-visible { outline:3px solid #e67e22; outline-offset:3px; }
+.header .header-icon::after { content:attr(data-tooltip); pointer-events:none; position:absolute; top:calc(100% + 9px); left:50%; transform:translateX(-50%); padding:.4rem .6rem; border-radius:5px; background:#111; color:#fff; font:500 .75rem/1.3 Inter,sans-serif; white-space:nowrap; opacity:0; visibility:hidden; z-index:1002; }
+.header .header-icon:hover::after,.header .header-icon:focus-visible::after { opacity:1; visibility:visible; }
+.header .header__actions .header-icon::after { left:auto; right:0; transform:none; }
+.header-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.header .cart-badge { top:0; right:-2px; min-width:18px; padding:1px 5px; line-height:16px; font-size:.7rem; background:#e67e22; color:#fff; }
+.header #hamburger-btn { display:none; }
+@media(max-width:992px){
+ .header .nav { background:#20252b; border-color:#ffffff26; overflow:visible; max-height:none; display:none; }
+ .header .nav.active { display:block; max-height:none; }
+ .header .nav__list { flex-direction:row; flex-wrap:wrap; justify-content:center; padding:12px; }
+ .header #hamburger-btn { display:inline-flex; }
+ .header .header-icon { width:40px; height:40px; flex-basis:40px; }
+ .header .header__container { flex-wrap:wrap; row-gap:.4rem; }
+ .header .header__logo { font-size:1.1rem; }
+}
+@media(max-width:480px){.header .header__logo{font-size:1rem}.header .header__actions{gap:.1rem}.header .header-icon{width:34px;height:40px;flex-basis:34px;font-size:1.05rem}.header .header__container{width:94%}}

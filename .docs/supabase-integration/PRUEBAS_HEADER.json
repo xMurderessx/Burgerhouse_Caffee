@@ -1,0 +1,897 @@
+{
+  "passed": 27,
+  "failed": 0,
+  "results": [
+    {
+      "path": "index.html",
+      "width": 1440,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "#menu"
+        },
+        {
+          "name": "Sobre Nosotros",
+          "href": "#redes-sociales"
+        },
+        {
+          "name": "Historial de pedidos",
+          "href": "http://127.0.0.1:3000/Rastreo%20de%20pedido/rastreo.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/hamburguesas.html",
+      "width": 1440,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/combos.html",
+      "width": 1440,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/bebidas.html",
+      "width": 1440,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/acompanamientos.html",
+      "width": 1440,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/detalle-producto.html",
+      "width": 1440,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Usuario/login.html",
+      "width": 1440,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Rastreo de pedido/rastreo.html",
+      "width": 1440,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Contacto/contacto.html",
+      "width": 1440,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "width": 768,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "#menu"
+        },
+        {
+          "name": "Sobre Nosotros",
+          "href": "#redes-sociales"
+        },
+        {
+          "name": "Historial de pedidos",
+          "href": "http://127.0.0.1:3000/Rastreo%20de%20pedido/rastreo.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/hamburguesas.html",
+      "width": 768,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/combos.html",
+      "width": 768,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/bebidas.html",
+      "width": 768,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/acompanamientos.html",
+      "width": 768,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/detalle-producto.html",
+      "width": 768,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Usuario/login.html",
+      "width": 768,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Rastreo de pedido/rastreo.html",
+      "width": 768,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Contacto/contacto.html",
+      "width": 768,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "width": 390,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "#menu"
+        },
+        {
+          "name": "Sobre Nosotros",
+          "href": "#redes-sociales"
+        },
+        {
+          "name": "Historial de pedidos",
+          "href": "http://127.0.0.1:3000/Rastreo%20de%20pedido/rastreo.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/hamburguesas.html",
+      "width": 390,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/combos.html",
+      "width": 390,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/bebidas.html",
+      "width": 390,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/acompanamientos.html",
+      "width": 390,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Menú/detalle-producto.html",
+      "width": 390,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Usuario/login.html",
+      "width": 390,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Rastreo de pedido/rastreo.html",
+      "width": 390,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "../Contacto/contacto.html"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "Contacto/contacto.html",
+      "width": 390,
+      "font": true,
+      "focus": true,
+      "dark": true,
+      "cart": true,
+      "duplicates": 0,
+      "rightLogin": true,
+      "accessible": true,
+      "overflow": false,
+      "overlap": false,
+      "background": "rgb(32, 37, 43)",
+      "links": [
+        {
+          "name": "Inicio",
+          "href": "../index.html"
+        },
+        {
+          "name": "Menú",
+          "href": "../index.html#menu"
+        },
+        {
+          "name": "Rastrear Pedido",
+          "href": "../Rastreo de pedido/rastreo.html"
+        },
+        {
+          "name": "Contacto",
+          "href": "contacto.html"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

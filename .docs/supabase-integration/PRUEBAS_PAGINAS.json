@@ -1,0 +1,249 @@
+{
+  "results": [
+    {
+      "path": "index.html",
+      "width": 1440,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/hamburguesas.html",
+      "width": 1440,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/combos.html",
+      "width": 1440,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/bebidas.html",
+      "width": 1440,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/acompanamientos.html",
+      "width": 1440,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/detalle-producto.html",
+      "width": 1440,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Usuario/login.html",
+      "width": 1440,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Rastreo de pedido/rastreo.html",
+      "width": 1440,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Contacto/contacto.html",
+      "width": 1440,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "width": 768,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/hamburguesas.html",
+      "width": 768,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/combos.html",
+      "width": 768,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/bebidas.html",
+      "width": 768,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/acompanamientos.html",
+      "width": 768,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/detalle-producto.html",
+      "width": 768,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Usuario/login.html",
+      "width": 768,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Rastreo de pedido/rastreo.html",
+      "width": 768,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Contacto/contacto.html",
+      "width": 768,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "width": 390,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/hamburguesas.html",
+      "width": 390,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/combos.html",
+      "width": 390,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/bebidas.html",
+      "width": 390,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/acompanamientos.html",
+      "width": 390,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Menú/detalle-producto.html",
+      "width": 390,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Usuario/login.html",
+      "width": 390,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Rastreo de pedido/rastreo.html",
+      "width": 390,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    },
+    {
+      "path": "Contacto/contacto.html",
+      "width": 390,
+      "http": 200,
+      "fontAwesome": true,
+      "overflow": false,
+      "brokenImages": 0,
+      "errors": []
+    }
+  ],
+  "passed": 27,
+  "failed": 0
+}

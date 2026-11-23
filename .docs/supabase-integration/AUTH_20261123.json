@@ -1,0 +1,149 @@
+{
+  "projectRef": "bioaxsjlbfhsgpwtuoqb",
+  "runId": "6525334f-48bb-400a-9185-1b59ee312568",
+  "time": "2026-11-23T22:11:27.391Z",
+  "browser": "Microsoft Edge headless con perfil QA nuevo; Chrome no disponible en este entorno",
+  "results": [
+    {
+      "name": "E: correo no confirmado",
+      "expected": "HTTP 400 email_not_confirmed, sin sesión",
+      "result": "aprobada"
+    },
+    {
+      "name": "D: credenciales incorrectas",
+      "expected": "HTTP 400 invalid_credentials",
+      "result": "aprobada"
+    },
+    {
+      "name": "C: login navegador con Auth",
+      "expected": "POST /token 200 y sesión",
+      "result": "aprobada"
+    },
+    {
+      "name": "H: sesión persiste tras recarga",
+      "expected": "Mismo UUID Auth",
+      "result": "aprobada"
+    },
+    {
+      "name": "I: Auth y cliente",
+      "expected": "Único cliente del UUID autenticado",
+      "result": "aprobada"
+    },
+    {
+      "name": "C: segunda cuenta autorizada",
+      "expected": "Login B exitoso sin alterar A",
+      "result": "aprobada"
+    },
+    {
+      "name": "J: aislamiento A/B",
+      "expected": "B no lee ni modifica cliente A",
+      "result": "aprobada"
+    },
+    {
+      "name": "Sin privilegios automáticos",
+      "expected": "B no pertenece a personal",
+      "result": "aprobada"
+    },
+    {
+      "name": "F: logout local",
+      "expected": "Sesión local eliminada",
+      "result": "aprobada"
+    },
+    {
+      "name": "F: B conserva su sesión",
+      "expected": "Logout A no cierra B",
+      "result": "aprobada"
+    },
+    {
+      "name": "G: recuperación con token QA",
+      "expected": "Contraseña cambiada y login posterior correcto; entrega de correo no probada",
+      "result": "aprobada"
+    },
+    {
+      "name": "Fallo de QA",
+      "result": "falló",
+      "error": "page.waitForFunction: Timeout 30000ms exceeded."
+    }
+  ],
+  "network": [
+    {
+      "method": "POST",
+      "path": "/auth/v1/token",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "/auth/v1/token",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "/auth/v1/token",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/v1/logout",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/auth/v1/verify",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/v1/logout",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/auth/v1/token",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/v1/signup",
+      "status": 429
+    }
+  ],
+  "failures": [
+    {
+      "path": "/rest/v1/producto",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "cleaned": 2,
+  "publicSignup": "No ejecutado: cuota real agotada observada en logs; sin envíos adicionales",
+  "emailDelivery": "Pendiente de SMTP/buzón autorizado"
+}

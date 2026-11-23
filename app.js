@@ -1,9 +1,55 @@
 (function () {
     'use strict';
+    const appRoot = new URL('.', document.currentScript.src);
+    const loadApi = () => import(new URL('assets/generated/supabase-client.js', appRoot).href)
+        .catch(() => { throw new Error('La conexión no está configurada. Completa .env.local y ejecuta npm.cmd run build:supabase.'); });
 
     function initializeApp() {
+        document.querySelector('.nav')?.setAttribute('id','main-nav');
+        const alias=(oldId,newId)=>{const el=document.getElementById(oldId);if(el&&!document.getElementById(newId))el.id=newId;};
+        alias('cart-icon','cart-toggle-btn');
+        const navList=document.querySelector('.nav__list');
+        for(const [part,label] of [['Rastreo de pedido/rastreo.html','Historial de pedidos']])if(navList && ![...navList.querySelectorAll('a')].some(link=>decodeURIComponent(link.href).includes(part))){const li=document.createElement('li');const link=document.createElement('a');link.href=new URL(part,appRoot).href;link.className='nav__link';link.textContent=label;li.append(link);navList.append(li);}
+        const cartControl=document.getElementById('cart-toggle-btn');
+        if(cartControl && cartControl.tagName!=='BUTTON'){cartControl.setAttribute('role','button');cartControl.tabIndex=0;cartControl.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();cartControl.click();}});}
+        document.querySelector('#cart-toggle-btn')?.setAttribute('aria-label','Abrir carrito');
+        document.querySelector('.cart__badge')?.classList.add('cart-badge');
+        if(!document.getElementById('notification-container')){const alerts=document.createElement('div');alerts.id='notification-container';alerts.setAttribute('role','status');document.body.append(alerts);}
+        document.querySelectorAll('dialog .modal__close').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
+        document.querySelectorAll('a[href="#"]').forEach(link=>{link.setAttribute('aria-disabled','true');link.addEventListener('click',event=>{event.preventDefault();showNotification('Este enlace aún no tiene un destino configurado.',true);});});
+        document.querySelectorAll('i[class*="fa-"]').forEach(icon=>icon.setAttribute('aria-hidden','true'));
+        const navIcons={Inicio:'house','Menú':'utensils','Sobre Nosotros':'circle-info','Historial de pedidos':'clock-rotate-left','Rastrear Pedido':'clock-rotate-left',Contacto:'phone'};
+        function pictogram(control,label,icon){
+            control.classList.add('header-icon');control.setAttribute('aria-label',label);control.setAttribute('title',label);control.dataset.tooltip=label;
+            const glyph=document.createElement('i');glyph.className='fa-solid fa-'+icon;glyph.setAttribute('aria-hidden','true');
+            const text=document.createElement('span');text.className='header-sr-only';text.textContent=label;
+            control.replaceChildren(glyph,text);
+        }
+        document.querySelectorAll('.nav__link').forEach(link=>{
+            const label=link.textContent.trim();if(label==='Iniciar Sesión'){link.closest('li').remove();return;}
+            pictogram(link,label,navIcons[label]||'circle-info');
+            const target=new URL(link.href);if(target.pathname===location.pathname && target.hash===location.hash)link.setAttribute('aria-current','page');
+        });
+        function markCurrentSection(){
+            const normalize=path=>path.endsWith('/')?path+'index.html':path;
+            document.querySelectorAll('.nav__link').forEach(link=>{const target=new URL(link.href);link.removeAttribute('aria-current');if(normalize(target.pathname)===normalize(location.pathname)&&target.hash===location.hash)link.setAttribute('aria-current','page');});
+        }
+        markCurrentSection();window.addEventListener('hashchange',markCurrentSection);
+        let login=document.getElementById('login-btn');
+        if(!login){login=document.createElement('button');login.id='login-btn';login.type='button';const area=document.getElementById('user-area');if(area)area.replaceChildren(login);else document.querySelector('.header__actions').prepend(login);}
+        login.classList.remove('desktop-only');pictogram(login,'Mis pedidos','clock-rotate-left');
+        pictogram(document.getElementById('theme-toggle-btn'),'Cambiar tema oscuro/claro','moon');
+        const headerCart=document.getElementById('cart-toggle-btn');const badge=headerCart.querySelector('.cart-badge,.cart__badge');pictogram(headerCart,'Abrir carrito','cart-shopping');if(badge)headerCart.append(badge);
+        const toggle=document.getElementById('hamburger-btn');pictogram(toggle,'Abrir menú de navegación','bars');toggle.setAttribute('aria-controls','main-nav');toggle.setAttribute('aria-expanded','false');
+        document.addEventListener('keydown',event=>{if(event.key==='Escape'){document.getElementById('main-nav').classList.remove('active');toggle.classList.remove('active');toggle.setAttribute('aria-expanded','false');}});
         const SHIPPING_COST = 15;
         let cart = [];
+        let catalogProducts = [];
+        let linkCartItem;
+        try {
+            const saved = JSON.parse(localStorage.getItem('burgerhausCart') || '[]');
+            if (Array.isArray(saved)) cart = saved.filter(item => typeof item.title === 'string' && Number.isInteger(item.quantity) && item.quantity > 0 && item.quantity <= 100 && Number.isFinite(item.price));
+        } catch { /* carrito local inválido */ }
         let currentProduct = {
             title: '',
             basePrice: 0,
@@ -130,21 +176,20 @@
         }
 
         function addToCart(title, price, quantity) {
+            if (!linkCartItem) return showNotification('Espera a que se cargue el catálogo de Supabase.', true);
             const safeTitle = String(title || 'Producto').trim() || 'Producto';
-            const safePrice = Number.isFinite(price) ? price : 0;
             const safeQuantity = Math.max(1, Number.parseInt(quantity, 10) || 1);
+            let linked;
+            try { linked = linkCartItem({ title: safeTitle, quantity: safeQuantity }, catalogProducts); }
+            catch (error) { return showNotification(error.message, true); }
             const existingItem = cart.find(function (item) {
-                return item.title === safeTitle && item.price === safePrice;
+                return JSON.stringify(item.productIds) === JSON.stringify(linked.productIds);
             });
 
             if (existingItem) {
                 existingItem.quantity += safeQuantity;
             } else {
-                cart.push({
-                    title: safeTitle,
-                    price: safePrice,
-                    quantity: safeQuantity
-                });
+                cart.push(linked);
             }
 
             renderCart();
@@ -161,6 +206,7 @@
         }
 
         function renderCart() {
+            try { localStorage.setItem('burgerhausCart', JSON.stringify(cart)); } catch { /* almacenamiento no disponible */ }
             const totalItems = cart.reduce(function (total, item) {
                 return total + (Number.isFinite(item.quantity) ? item.quantity : 0);
             }, 0);
@@ -174,9 +220,10 @@
             }, 0);
 
             if (elements.cartSubtotal) elements.cartSubtotal.textContent = formatPrice(subtotal);
-            if (elements.cartShipping) elements.cartShipping.textContent = formatPrice(SHIPPING_COST);
+            const shipping = cart.length && elements.checkoutForm?.querySelector('[name="deliveryMethod"]:checked')?.value !== 'pickup' ? SHIPPING_COST : 0;
+            if (elements.cartShipping) elements.cartShipping.textContent = formatPrice(shipping);
             if (elements.cartTotal) {
-                elements.cartTotal.textContent = formatPrice(cart.length > 0 ? subtotal + SHIPPING_COST : 0);
+                elements.cartTotal.textContent = formatPrice(cart.length > 0 ? subtotal + shipping : 0);
             }
 
             const container = elements.cartItemsContainer;
@@ -296,6 +343,7 @@
         });
 
         document.querySelectorAll('.btn-add').forEach(function (button) {
+            button.disabled = true;
             button.addEventListener('click', function (event) {
                 const target = event.currentTarget instanceof Element ? event.currentTarget : null;
                 const card = target ? target.closest('.product-card') : null;
@@ -352,7 +400,7 @@
         }
 
         if (elements.checkoutForm) {
-            elements.checkoutForm.addEventListener('submit', function (event) {
+            elements.checkoutForm.addEventListener('submit', async function (event) {
                 event.preventDefault();
 
                 if (cart.length === 0) {
@@ -360,22 +408,27 @@
                     return;
                 }
 
-                closeDialog(elements.checkoutModal);
-
-                if (elements.trackingCode) {
-                    const code = Math.floor(1000 + Math.random() * 9000);
-                    elements.trackingCode.textContent = `#${code}`;
+                const submit = elements.checkoutForm.querySelector('[type="submit"]');
+                if (submit.disabled) return;
+                submit.disabled = true;
+                const label = submit.textContent;
+                submit.textContent = 'Guardando pedido…';
+                try {
+                    const api = await loadApi();
+                    const saved = await api.crearPedido(cart, (document.getElementById('address') || document.getElementById('user-address')).value,
+                        elements.checkoutForm.querySelector('[name="deliveryMethod"]:checked')?.value || 'delivery',
+                        document.getElementById('payment-method')?.value || 'cash');
+                    cart = [];
+                    renderCart();
+                    closeDialog(elements.checkoutModal);
+                    elements.checkoutForm.reset();
+                    window.location.href = new URL(`Rastreo de pedido/rastreo.html?orderId=${saved.id_pedido}`, appRoot).href;
+                } catch (error) {
+                    showNotification(error.message, true);
+                } finally {
+                    submit.disabled = false;
+                    submit.textContent = label;
                 }
-
-                if (!openDialog(elements.trackingModal)) {
-                    showNotification('Pedido confirmado. No se pudo abrir el seguimiento.', false);
-                } else {
-                    showNotification('\u00a1Compra exitosa! Gracias por tu pedido.', false);
-                }
-
-                cart = [];
-                renderCart();
-                elements.checkoutForm.reset();
             });
         }
 
@@ -458,9 +511,7 @@
 
         if (elements.loginButton) {
             elements.loginButton.addEventListener('click', function () {
-                if (!openDialog(elements.loginModal)) {
-                    showNotification('No fue posible abrir el inicio de sesion.', true);
-                }
+                window.location.href=new URL('Rastreo de pedido/rastreo.html',appRoot).href;
             });
         }
 
@@ -470,12 +521,10 @@
             });
         }
 
-        if (elements.loginForm) {
+        if (elements.loginForm && elements.loginModal?.contains(elements.loginForm)) {
             elements.loginForm.addEventListener('submit', function (event) {
                 event.preventDefault();
-                closeDialog(elements.loginModal);
-                elements.loginForm.reset();
-                showNotification('\u00a1Sesion iniciada con exito!', false);
+                window.location.href = new URL('Usuario/login.html', appRoot).href;
             });
         }
 
@@ -486,6 +535,109 @@
         }
 
         renderCart();
+        elements.hamburgerButton?.addEventListener('click',()=>elements.hamburgerButton.setAttribute('aria-expanded',elements.mainNav.classList.contains('active')));
+        elements.themeToggleButton?.addEventListener('click',()=>localStorage.setItem('burgerhausTheme',document.body.classList.contains('dark-mode')?'dark':'light'));
+        if(localStorage.getItem('burgerhausTheme')==='dark')document.body.classList.add('dark-mode');
+        document.getElementById('cart-tax')?.closest('.summary__row')?.remove();
+        elements.checkoutForm?.querySelectorAll('[name="deliveryMethod"]').forEach(input => input.addEventListener('change', renderCart));
+        loadApi().then(async api => {
+            const products = await api.catalogo();
+            catalogProducts = products;
+            linkCartItem = api.vincularItem;
+            for (const item of cart) {
+                try { Object.assign(item, linkCartItem(item, products)); }
+                catch { /* Se conserva el borrador para permitir retirarlo; checkout lo rechaza. */ }
+            }
+            for (const checkbox of extraCheckboxes) {
+                const name = checkbox.closest('label')?.textContent.split('(')[0].trim();
+                const product = products.find(p => p.nombre === name);
+                if (product) checkbox.dataset.price = product.precio_catalogo;
+            }
+            renderCart();
+            const grid = document.getElementById('menu-grid');
+            if (grid && productCards.length === 0) {
+                const path = decodeURIComponent(window.location.pathname);
+                const extras = ['Doble Queso', 'Tocino Adicional', 'Carne Extra', 'Bacon', 'Aguacate'];
+                const visible = products.filter(product => {
+                    if (extras.includes(product.nombre)) return false;
+                    if (path.endsWith('/combos.html')) return product.nombre.startsWith('Combo ');
+                    if (path.endsWith('/hamburguesas.html')) return !product.nombre.startsWith('Combo ');
+                    return false; // El repositorio no contiene catálogo de bebidas/acompañamientos.
+                });
+                grid.replaceChildren();
+                if (!visible.length) {
+                    const empty = document.createElement('p');
+                    empty.textContent = 'No hay productos disponibles en esta categoría.';
+                    grid.append(empty);
+                }
+                for (const product of visible) {
+                    const card = document.createElement('article');
+                    card.className = 'product-card';
+                    const title = document.createElement('h3'); title.textContent = product.nombre;
+                    const price = document.createElement('p'); price.className = 'price'; price.textContent = formatPrice(Number(product.precio_catalogo));
+                    const add = document.createElement('button'); add.className = 'btn btn--primary'; add.textContent = 'Añadir al pedido';
+                    add.onclick = () => { addToCart(product.nombre, Number(product.precio_catalogo), 1); showNotification('Producto añadido al carrito.', false); };
+                    card.append(title, price, add); grid.append(card);
+                }
+            }
+            const detailAdd = document.getElementById('product-detail-add-to-cart');
+            if (detailAdd) {
+                const name = document.querySelector('.product-detail__name').textContent.trim();
+                const product = products.find(p => p.nombre === name);
+                if (!product) throw new Error('Este producto no está disponible en el catálogo.');
+                let quantity = 1;
+                const chosen = () => [...document.querySelectorAll('[name="extra"]:checked')].map(el => {
+                    const found = products.find(p => p.nombre === el.dataset.name);
+                    if (!found) throw new Error('Extra no disponible.');
+                    return found;
+                });
+                const update = () => {
+                    document.getElementById('product-detail-quantity').textContent = quantity;
+                    document.getElementById('product-detail-total').textContent = formatPrice((Number(product.precio_catalogo) + chosen().reduce((sum, p) => sum + Number(p.precio_catalogo), 0)) * quantity);
+                };
+                document.querySelectorAll('.product-detail__qty-btn').forEach(button => button.onclick = () => {
+                    quantity = Math.max(1, Math.min(100, quantity + (button.dataset.action === 'increase' ? 1 : -1))); update();
+                });
+                document.querySelectorAll('[name="extra"]').forEach(el => el.onchange = update);
+                detailAdd.onclick = () => {
+                    if (document.querySelector('[name="remove"]:checked')) return showNotification('La opción de quitar ingredientes aún no admite pedidos remotos.', true);
+                    const extras = chosen();
+                    addToCart(name + (extras.length ? ` (+ ${extras.map(p => p.nombre).join(', ')})` : ''), Number(product.precio_catalogo) + extras.reduce((sum, p) => sum + Number(p.precio_catalogo), 0), quantity);
+                    showNotification('Producto añadido al carrito.', false);
+                };
+                update();
+            }
+            for (const card of productCards) {
+                const product = products.find(p => p.nombre === card.querySelector('h3')?.textContent.trim());
+                if (product) {
+                    card.dataset.price = product.precio_catalogo;
+                    card.querySelectorAll('.btn-add').forEach(button => { button.disabled = false; });
+                    const price = card.querySelector('.price');
+                    if (price) price.textContent = formatPrice(Number(product.precio_catalogo));
+                }
+            }
+            const { data, error: sessionError } = await api.supabase.auth.getUser();
+            if (sessionError && sessionError.name !== 'AuthSessionMissingError') throw new Error(api.authErrorMessage(sessionError, 'verificar la sesión después de abrir la página'));
+            const area = document.getElementById('user-area');
+            if ((area || elements.loginButton) && data.user && !data.user.is_anonymous) {
+                const logout = document.createElement('button');
+                logout.className = 'btn btn--secondary';
+                pictogram(logout,'Cerrar sesión','user');
+                logout.onclick = async () => {
+                    const { error } = await api.supabase.auth.signOut({ scope: 'local' });
+                    if (error) return showNotification(error.message, true);
+                    localStorage.removeItem('burgerhausUser');
+                    sessionStorage.removeItem('burgerhausPendingRequest');
+                    window.location.replace(new URL('Usuario/login.html', appRoot).href);
+                };
+                if (area) area.replaceChildren(logout);
+                else elements.loginButton.replaceWith(logout);
+            }
+        }).catch(error => {
+            const grid = document.getElementById('menu-grid');
+            if (grid && !productCards.length) { const message = document.createElement('p'); message.textContent = error.message; grid.replaceChildren(message); }
+            showNotification(error.message, true);
+        });
     }
 
     if (document.readyState === 'loading') {

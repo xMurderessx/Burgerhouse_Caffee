@@ -1,0 +1,33 @@
+{
+  "observedAt": "2026-11-23T22:26:57.037Z",
+  "projectRef": "bioaxsjlbfhsgpwtuoqb",
+  "configLines": [
+    "[auth] additional_redirect_urls = [\"http://127.0.0.1:3000/Usuario/login.html?recovery=1\", \"http://localhost:3000/Usuario/login.html?recovery=1\", \"http://127.0.0.1:3000/index.html\", \"http://localhost:3000\", \"http://localhost:3000/index.html\"]",
+    "[auth.email] enable_confirmations = true",
+    "[auth.email] max_frequency = \"1m0s\"",
+    "[auth.sms] enable_confirmations = true"
+  ],
+  "emailLimits": [
+    {
+      "timestamp": "2026-11-23T21:47:56.000Z",
+      "path": "/signup",
+      "status": 429,
+      "emailRateLimit": true,
+      "invalidCredentials": false,
+      "unconfirmed": false,
+      "mailFailure": false,
+      "serverError": false
+    },
+    {
+      "timestamp": "2026-11-23T21:52:26.000Z",
+      "path": "/signup",
+      "status": 429,
+      "emailRateLimit": true,
+      "invalidCredentials": false,
+      "unconfirmed": false,
+      "mailFailure": false,
+      "serverError": false
+    }
+  ],
+  "note": "Lectura de logs; no se intentó signup en esta auditoría. Los 429 son anteriores a esta ejecución. SMTP y cuota global efectiva no se exponen en la copia CLI."
+}

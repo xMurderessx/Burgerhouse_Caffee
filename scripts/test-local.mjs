@@ -1,0 +1,23 @@
+import { tiempoPedido } from '../lib/order-time.js';
+import { execFileSync } from 'node:child_process';
+import { build } from 'esbuild';
+import { getSupabaseConfig } from './supabase-config.mjs';
+import assert from 'node:assert/strict';
+import './test-cart.mjs';
+import './test-auth-errors.mjs';
+const files = ['app.js','Usuario/login.js','Rastreo de pedido/rastreo.js','lib/supabase-api.js','lib/supabase-client.js','scripts/serve.mjs','scripts/build-pages.mjs','scripts/test-remote.mjs','scripts/report-five-tables.mjs','.docs/supabase-integration/verificar-remoto.mjs'];
+for (const file of files) execFileSync(process.execPath,['--check',file],{stdio:'inherit',windowsHide:true});
+process.env.SUPABASE_URL = 'https://example.supabase.co';
+process.env.SUPABASE_PUBLISHABLE_KEY = 'sb_secret_invalid';
+assert.throws(getSupabaseConfig, /publishable/);
+process.env.SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_validation_only';
+const {url,key} = getSupabaseConfig();
+await build({entryPoints:['./lib/supabase-api.js'],bundle:true,format:'esm',platform:'browser',write:false,define:{__SUPABASE_URL__:JSON.stringify(url),__SUPABASE_PUBLISHABLE_KEY__:JSON.stringify(key)}});
+execFileSync(process.execPath,['.docs/supabase-integration/verificar-sql.mjs'],{stdio:'inherit',windowsHide:true});
+console.log(`${files.length} archivos: sintaxis correcta; validación de clave privada y bundle en memoria correctos. Sin cambios remotos.`);
+
+assert.equal(tiempoPedido({estado:'pendiente',estimada_para:new Date(60000).toISOString()},0),'1 min aprox.');
+assert.match(tiempoPedido({estado:'pendiente',estimada_para:new Date(0).toISOString()},60000),/superada/);
+assert.equal(tiempoPedido({estado:'cancelado'}),'Pedido cancelado');
+assert.equal(tiempoPedido({estado:'entregado'}),'Pedido entregado');
+console.log('4 comprobaciones de tiempo aprobadas: minutos, demora, cancelado y entregado.');

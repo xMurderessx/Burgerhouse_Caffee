@@ -1,0 +1,38 @@
+{
+  "savedAt": "2026-11-23T22:28:25.555Z",
+  "runId": "f4352dc4-718f-4431-ab41-7a0d2d6d5e79",
+  "projectRef": "bioaxsjlbfhsgpwtuoqb",
+  "antes": {
+    "cliente": 1,
+    "detalle_pedido": 0,
+    "pedido": 0,
+    "personal": 0,
+    "producto": 14
+  },
+  "durante": {
+    "cliente": 4,
+    "detalle_pedido": 24,
+    "pedido": 23,
+    "personal": 1,
+    "producto": 14
+  },
+  "despues": {
+    "cliente": 1,
+    "detalle_pedido": 0,
+    "pedido": 0,
+    "personal": 0,
+    "producto": 14
+  },
+  "integridad": {
+    "clientes_sin_auth": 0,
+    "detalles_sin_pedido": 0,
+    "detalles_sin_producto": 0,
+    "pedidos_sin_cliente": 0,
+    "personal_sin_auth": 0,
+    "totales_inconsistentes": 0
+  },
+  "comprobacionFinal": {
+    "conteosRestaurados": true,
+    "catalogoIntacto": true
+  }
+}

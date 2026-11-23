@@ -1,0 +1,35 @@
+{
+  "time": "2026-11-23T23:08:02.431Z",
+  "type": "Pruebas controladas sin envíos remotos",
+  "results": [
+    {
+      "test": "success",
+      "requestShape": true,
+      "singleRequest": true,
+      "cooldown": true,
+      "state": "aprobado"
+    },
+    {
+      "test": "rate-limit",
+      "requestShape": true,
+      "singleRequest": true,
+      "cooldown": true,
+      "state": "aprobado"
+    },
+    {
+      "test": "network",
+      "requestShape": true,
+      "singleRequest": true,
+      "cooldown": true,
+      "state": "aprobado"
+    },
+    {
+      "test": "Ruta sin token/sesión de recuperación no permite guardar",
+      "state": "aprobado"
+    },
+    {
+      "test": "Enlace expirado presenta error y no permite guardar",
+      "state": "aprobado"
+    }
+  ]
+}

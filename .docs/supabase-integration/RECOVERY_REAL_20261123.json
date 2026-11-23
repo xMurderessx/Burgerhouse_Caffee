@@ -1,0 +1,138 @@
+{
+  "time": "2026-11-23T23:05:52.807Z",
+  "projectRef": "bioaxsjlbfhsgpwtuoqb",
+  "runId": "5abe69b5-b40a-43b9-b44f-7f14eb0bd940",
+  "results": [
+    {
+      "test": "Login previo con cuenta QA existente",
+      "state": "aprobado"
+    },
+    {
+      "test": "Sesión ordinaria y query no autorizan recuperación",
+      "state": "aprobado"
+    },
+    {
+      "test": "Enlace /verify real redirige al formulario autorizado",
+      "state": "aprobado"
+    },
+    {
+      "test": "Sesión de recuperación persiste al actualizar",
+      "state": "aprobado"
+    },
+    {
+      "test": "Confirmación diferente no actualiza Auth",
+      "state": "aprobado"
+    },
+    {
+      "test": "updateUser y logout local terminan correctamente",
+      "state": "aprobado"
+    },
+    {
+      "test": "Nueva contraseña y persistencia de sesión funcionan",
+      "state": "aprobado"
+    },
+    {
+      "test": "La contraseña anterior queda rechazada",
+      "state": "aprobado"
+    }
+  ],
+  "network": [
+    {
+      "path": "/rest/v1/producto",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/auth/v1/token",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/rest/v1/producto",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/auth/v1/user",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/rest/v1/producto",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/auth/v1/user",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/auth/v1/verify",
+      "status": 303,
+      "method": "GET"
+    },
+    {
+      "path": "/auth/v1/user",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/rest/v1/producto",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/auth/v1/user",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/auth/v1/user",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/auth/v1/user",
+      "status": 200,
+      "method": "PUT"
+    },
+    {
+      "path": "/auth/v1/logout",
+      "status": 204,
+      "method": "POST"
+    },
+    {
+      "path": "/rest/v1/producto",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/auth/v1/token",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/rest/v1/producto",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/auth/v1/user",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/rest/v1/producto",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/auth/v1/user",
+      "status": 200,
+      "method": "GET"
+    }
+  ],
+  "cleaned": true,
+  "note": "Una identidad QA; enlace auténtico generado sin SMTP; entrega de correo real pendiente. No se cambió configuración ni datos de cuentas existentes."
+}

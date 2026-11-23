@@ -1,0 +1,532 @@
+{
+  "catalogo": [
+    {
+      "id": "8de23d5c-19b7-4749-a32c-bf95bdb068c8",
+      "nombre": "Aguacate",
+      "precio": 8
+    },
+    {
+      "id": "594f3cf5-554b-4558-88f8-ce1228331f83",
+      "nombre": "Bacon",
+      "precio": 10
+    },
+    {
+      "id": "8a37d0a0-a41e-49c7-8223-eca7c233d366",
+      "nombre": "Bacon BBQ Burger",
+      "precio": 48
+    },
+    {
+      "id": "c30c30b8-70c5-4ee2-bf32-97dcbf3ec2b6",
+      "nombre": "Carne Extra",
+      "precio": 12
+    },
+    {
+      "id": "760c8b51-289c-4a88-ad3f-786330c17d75",
+      "nombre": "Chicken Crispy",
+      "precio": 40
+    },
+    {
+      "id": "8344069e-c808-4833-90eb-4aa9d364dfe8",
+      "nombre": "Combo Bacon BBQ",
+      "precio": 62
+    },
+    {
+      "id": "b0b346f5-af65-478d-abcc-5a07fcff2568",
+      "nombre": "Combo Doble Cheese",
+      "precio": 58
+    },
+    {
+      "id": "5691a29d-2148-4a9d-a417-de7f2d93980b",
+      "nombre": "Doble Cheese Burger",
+      "precio": 45
+    },
+    {
+      "id": "7d299c9a-cbbb-4c4e-8ba1-ada3b441dbce",
+      "nombre": "Doble Queso",
+      "precio": 5
+    },
+    {
+      "id": "f6c3d9ac-5761-4af8-8b58-e2da7740db7a",
+      "nombre": "Hamburguesa Clásica",
+      "precio": 35
+    },
+    {
+      "id": "c4d64bba-533f-4a65-9e99-57a63d8dd49c",
+      "nombre": "Teriyaki Burger",
+      "precio": 44
+    },
+    {
+      "id": "22e25130-d7e7-4948-b45e-29a79ca3cb08",
+      "nombre": "The Haus Double",
+      "precio": 90
+    },
+    {
+      "id": "74457e77-c7b6-4a70-801e-5a6e4b9f637f",
+      "nombre": "Tocino Adicional",
+      "precio": 8
+    },
+    {
+      "id": "423d44ea-d640-44d7-879b-4204da8ef4a6",
+      "nombre": "Veggie Burger",
+      "precio": 38
+    }
+  ],
+  "columnas": [
+    {
+      "columna": "id_cliente",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "cliente",
+      "tipo": "uuid"
+    },
+    {
+      "columna": "id_detalle",
+      "default": "gen_random_uuid()",
+      "nullable": "NO",
+      "tabla": "detalle_pedido",
+      "tipo": "uuid"
+    },
+    {
+      "columna": "pedido_id",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "detalle_pedido",
+      "tipo": "uuid"
+    },
+    {
+      "columna": "producto_id",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "detalle_pedido",
+      "tipo": "uuid"
+    },
+    {
+      "columna": "cantidad",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "detalle_pedido",
+      "tipo": "integer"
+    },
+    {
+      "columna": "precio_aplicado",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "detalle_pedido",
+      "tipo": "numeric"
+    },
+    {
+      "columna": "id_pedido",
+      "default": "gen_random_uuid()",
+      "nullable": "NO",
+      "tabla": "pedido",
+      "tipo": "uuid"
+    },
+    {
+      "columna": "cliente_id",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "pedido",
+      "tipo": "uuid"
+    },
+    {
+      "columna": "fecha_hora",
+      "default": "now()",
+      "nullable": "NO",
+      "tabla": "pedido",
+      "tipo": "timestamp with time zone"
+    },
+    {
+      "columna": "estado",
+      "default": "'pendiente'::text",
+      "nullable": "NO",
+      "tabla": "pedido",
+      "tipo": "text"
+    },
+    {
+      "columna": "total",
+      "default": "0",
+      "nullable": "NO",
+      "tabla": "pedido",
+      "tipo": "numeric"
+    },
+    {
+      "columna": "costo_envio",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "pedido",
+      "tipo": "numeric"
+    },
+    {
+      "columna": "direccion",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "pedido",
+      "tipo": "text"
+    },
+    {
+      "columna": "metodo_entrega",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "pedido",
+      "tipo": "text"
+    },
+    {
+      "columna": "metodo_pago",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "pedido",
+      "tipo": "text"
+    },
+    {
+      "columna": "request_id",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "pedido",
+      "tipo": "uuid"
+    },
+    {
+      "columna": "usuario_id",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "personal",
+      "tipo": "uuid"
+    },
+    {
+      "columna": "id_producto",
+      "default": "gen_random_uuid()",
+      "nullable": "NO",
+      "tabla": "producto",
+      "tipo": "uuid"
+    },
+    {
+      "columna": "nombre",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "producto",
+      "tipo": "text"
+    },
+    {
+      "columna": "precio_catalogo",
+      "default": null,
+      "nullable": "NO",
+      "tabla": "producto",
+      "tipo": "numeric"
+    }
+  ],
+  "conteos": {
+    "cliente": 0,
+    "detalle_pedido": 0,
+    "pedido": 0,
+    "personal": 0,
+    "producto": 14
+  },
+  "funciones": [
+    {
+      "anon_ejecuta": false,
+      "argumentos": "p_pedido uuid, p_detalle uuid, p_cantidad integer",
+      "autenticado_ejecuta": true,
+      "configuracion": [
+        "search_path=pg_catalog"
+      ],
+      "nombre": "cambiar_cantidad",
+      "security_definer": true
+    },
+    {
+      "anon_ejecuta": false,
+      "argumentos": "p_pedido uuid, p_estado text",
+      "autenticado_ejecuta": true,
+      "configuracion": [
+        "search_path=pg_catalog"
+      ],
+      "nombre": "cambiar_estado_personal",
+      "security_definer": true
+    },
+    {
+      "anon_ejecuta": false,
+      "argumentos": "p_pedido uuid",
+      "autenticado_ejecuta": true,
+      "configuracion": [
+        "search_path=pg_catalog"
+      ],
+      "nombre": "cancelar_pedido",
+      "security_definer": true
+    },
+    {
+      "anon_ejecuta": false,
+      "argumentos": "p_lineas jsonb, p_direccion text, p_entrega text, p_pago text, p_request_id uuid",
+      "autenticado_ejecuta": true,
+      "configuracion": [
+        "search_path=pg_catalog"
+      ],
+      "nombre": "crear_pedido",
+      "security_definer": true
+    },
+    {
+      "anon_ejecuta": false,
+      "argumentos": "",
+      "autenticado_ejecuta": true,
+      "configuracion": [
+        "search_path=pg_catalog"
+      ],
+      "nombre": "es_personal",
+      "security_definer": true
+    }
+  ],
+  "integridad": {
+    "clientes_sin_auth": 0,
+    "detalles_sin_pedido": 0,
+    "detalles_sin_producto": 0,
+    "pedidos_sin_cliente": 0,
+    "personal_sin_auth": 0,
+    "totales_inconsistentes": 0
+  },
+  "permisos_api": null,
+  "politicas": [
+    {
+      "nombre": "cliente_propio",
+      "operacion": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "tabla": "cliente",
+      "using": "(id_cliente = ( SELECT auth.uid() AS uid))",
+      "with_check": null
+    },
+    {
+      "nombre": "detalle_propio",
+      "operacion": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "tabla": "detalle_pedido",
+      "using": "(EXISTS ( SELECT 1\n   FROM pedido p\n  WHERE ((p.id_pedido = detalle_pedido.pedido_id) AND (p.cliente_id = ( SELECT auth.uid() AS uid)))))",
+      "with_check": null
+    },
+    {
+      "nombre": "personal_detalles",
+      "operacion": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "tabla": "detalle_pedido",
+      "using": "( SELECT es_personal() AS es_personal)",
+      "with_check": null
+    },
+    {
+      "nombre": "pedido_propio",
+      "operacion": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "tabla": "pedido",
+      "using": "(cliente_id = ( SELECT auth.uid() AS uid))",
+      "with_check": null
+    },
+    {
+      "nombre": "personal_pedidos",
+      "operacion": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "tabla": "pedido",
+      "using": "( SELECT es_personal() AS es_personal)",
+      "with_check": null
+    },
+    {
+      "nombre": "catalogo_lectura",
+      "operacion": "SELECT",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "tabla": "producto",
+      "using": "true",
+      "with_check": null
+    }
+  ],
+  "restricciones": [
+    {
+      "definicion": "FOREIGN KEY (id_cliente) REFERENCES auth.users(id) ON DELETE RESTRICT",
+      "nombre": "cliente_id_cliente_fkey",
+      "tabla": "cliente",
+      "tipo": "f",
+      "validada": true
+    },
+    {
+      "definicion": "PRIMARY KEY (id_cliente)",
+      "nombre": "cliente_pkey",
+      "tabla": "cliente",
+      "tipo": "p",
+      "validada": true
+    },
+    {
+      "definicion": "CHECK (((cantidad >= 1) AND (cantidad <= 100)))",
+      "nombre": "detalle_pedido_cantidad_check",
+      "tabla": "detalle_pedido",
+      "tipo": "c",
+      "validada": true
+    },
+    {
+      "definicion": "FOREIGN KEY (pedido_id) REFERENCES pedido(id_pedido) ON DELETE RESTRICT",
+      "nombre": "detalle_pedido_pedido_id_fkey",
+      "tabla": "detalle_pedido",
+      "tipo": "f",
+      "validada": true
+    },
+    {
+      "definicion": "UNIQUE (pedido_id, producto_id)",
+      "nombre": "detalle_pedido_pedido_id_producto_id_key",
+      "tabla": "detalle_pedido",
+      "tipo": "u",
+      "validada": true
+    },
+    {
+      "definicion": "PRIMARY KEY (id_detalle)",
+      "nombre": "detalle_pedido_pkey",
+      "tabla": "detalle_pedido",
+      "tipo": "p",
+      "validada": true
+    },
+    {
+      "definicion": "CHECK ((precio_aplicado >= (0)::numeric))",
+      "nombre": "detalle_pedido_precio_aplicado_check",
+      "tabla": "detalle_pedido",
+      "tipo": "c",
+      "validada": true
+    },
+    {
+      "definicion": "FOREIGN KEY (producto_id) REFERENCES producto(id_producto) ON DELETE RESTRICT",
+      "nombre": "detalle_pedido_producto_id_fkey",
+      "tabla": "detalle_pedido",
+      "tipo": "f",
+      "validada": true
+    },
+    {
+      "definicion": "FOREIGN KEY (cliente_id) REFERENCES cliente(id_cliente) ON DELETE RESTRICT",
+      "nombre": "pedido_cliente_id_fkey",
+      "tabla": "pedido",
+      "tipo": "f",
+      "validada": true
+    },
+    {
+      "definicion": "UNIQUE (cliente_id, request_id)",
+      "nombre": "pedido_cliente_id_request_id_key",
+      "tabla": "pedido",
+      "tipo": "u",
+      "validada": true
+    },
+    {
+      "definicion": "CHECK ((costo_envio = ANY (ARRAY[(0)::numeric, (15)::numeric])))",
+      "nombre": "pedido_costo_envio_check",
+      "tabla": "pedido",
+      "tipo": "c",
+      "validada": true
+    },
+    {
+      "definicion": "CHECK (((length(TRIM(BOTH FROM direccion)) >= 1) AND (length(TRIM(BOTH FROM direccion)) <= 500)))",
+      "nombre": "pedido_direccion_check",
+      "tabla": "pedido",
+      "tipo": "c",
+      "validada": true
+    },
+    {
+      "definicion": "CHECK ((estado = ANY (ARRAY['pendiente'::text, 'preparacion'::text, 'en_camino'::text, 'entregado'::text, 'cancelado'::text])))",
+      "nombre": "pedido_estado_check",
+      "tabla": "pedido",
+      "tipo": "c",
+      "validada": true
+    },
+    {
+      "definicion": "CHECK ((metodo_entrega = ANY (ARRAY['delivery'::text, 'pickup'::text])))",
+      "nombre": "pedido_metodo_entrega_check",
+      "tabla": "pedido",
+      "tipo": "c",
+      "validada": true
+    },
+    {
+      "definicion": "CHECK ((metodo_pago = ANY (ARRAY['card'::text, 'cash'::text])))",
+      "nombre": "pedido_metodo_pago_check",
+      "tabla": "pedido",
+      "tipo": "c",
+      "validada": true
+    },
+    {
+      "definicion": "PRIMARY KEY (id_pedido)",
+      "nombre": "pedido_pkey",
+      "tabla": "pedido",
+      "tipo": "p",
+      "validada": true
+    },
+    {
+      "definicion": "CHECK ((total >= (0)::numeric))",
+      "nombre": "pedido_total_check",
+      "tabla": "pedido",
+      "tipo": "c",
+      "validada": true
+    },
+    {
+      "definicion": "PRIMARY KEY (usuario_id)",
+      "nombre": "personal_pkey",
+      "tabla": "personal",
+      "tipo": "p",
+      "validada": true
+    },
+    {
+      "definicion": "FOREIGN KEY (usuario_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+      "nombre": "personal_usuario_id_fkey",
+      "tabla": "personal",
+      "tipo": "f",
+      "validada": true
+    },
+    {
+      "definicion": "CHECK (((length(TRIM(BOTH FROM nombre)) >= 1) AND (length(TRIM(BOTH FROM nombre)) <= 200)))",
+      "nombre": "producto_nombre_check",
+      "tabla": "producto",
+      "tipo": "c",
+      "validada": true
+    },
+    {
+      "definicion": "UNIQUE (nombre)",
+      "nombre": "producto_nombre_key",
+      "tabla": "producto",
+      "tipo": "u",
+      "validada": true
+    },
+    {
+      "definicion": "PRIMARY KEY (id_producto)",
+      "nombre": "producto_pkey",
+      "tabla": "producto",
+      "tipo": "p",
+      "validada": true
+    },
+    {
+      "definicion": "CHECK ((precio_catalogo >= (0)::numeric))",
+      "nombre": "producto_precio_catalogo_check",
+      "tabla": "producto",
+      "tipo": "c",
+      "validada": true
+    }
+  ],
+  "rls": [
+    {
+      "activa": true,
+      "tabla": "cliente"
+    },
+    {
+      "activa": true,
+      "tabla": "detalle_pedido"
+    },
+    {
+      "activa": true,
+      "tabla": "pedido"
+    },
+    {
+      "activa": true,
+      "tabla": "personal"
+    },
+    {
+      "activa": true,
+      "tabla": "producto"
+    }
+  ]
+}

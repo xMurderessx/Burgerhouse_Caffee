@@ -1,0 +1,14 @@
+node_modules/
+.npm-cache/
+.env
+.env.*
+!.env.example
+assets/generated/
+supabase/.temp/
+supabase/.branches/
+**/supabase/.temp/
+dist/
+*.log
+# Material de referencia y páginas extraídas del PDF; no son parte de la aplicación.
+.docs/ER-CRUD/
+.docs/supabase-integration/imagenes/pagina-*.png

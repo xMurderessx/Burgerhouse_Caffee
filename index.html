@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Burgerhaus & Café</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,11 +16,11 @@
     <!-- CABECERA -->
     <header class="header">
         <div class="container header__container">
-            <a href="#" class="header__logo">Burgerhaus & Café</a>
-            
+            <a href="index.html" class="header__logo">Burgerhaus & Café</a>
+
             <nav id="main-nav" class="nav">
                 <ul class="nav__list">
-                    <li><a href="#" class="nav__link">Inicio</a></li>
+                    <li><a href="index.html" class="nav__link">Inicio</a></li>
                     <li><a href="#menu" class="nav__link">Menú</a></li>
                     <li><a href="#redes-sociales" class="nav__link">Sobre Nosotros</a></li>
                 </ul>
@@ -29,7 +29,7 @@
             <div class="header__actions">
                 <button type="button" id="login-btn" class="btn btn--secondary desktop-only" style="color: inherit; border-color: inherit;">Iniciar Sesión</button>
                 <button id="theme-toggle-btn" class="theme-toggle" aria-label="Cambiar tema oscuro/claro" type="button"><i class="fas fa-moon"></i></button>
-                
+
                 <button id="cart-toggle-btn" class="cart-icon" aria-label="Abrir carrito" type="button">
                     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
@@ -61,7 +61,7 @@
     <section id="menu" class="menu-section">
         <div class="container">
             <h2 class="section__title">Nuestro Menú</h2>
-            
+
             <ul class="menu-filters">
                 <li><button type="button" class="filter-btn active" data-filter="all">Todo</button></li>
                 <li><button type="button" class="filter-btn" data-filter="hamburguesa">Hamburguesas</button></li>
@@ -71,7 +71,7 @@
             <div class="menu__grid" id="menu-grid">
                 <!-- PRODUCTO 1 -->
                 <div class="product-card" data-category="hamburguesa" data-price="45.00" data-desc="Doble carne de res artesanal, doble queso cheddar fundido, lechuga fresca, tomate y nuestra salsa secreta.">
-                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/e67e22/ffffff?text=Doble+Cheese'" alt="Doble Cheese Burger">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Doble Cheese Burger">
                     <h3>Doble Cheese Burger</h3>
                     <p class="price">Bs. 45.00</p>
                     <div class="card-actions">
@@ -81,7 +81,7 @@
                 </div>
                 <!-- PRODUCTO 2 -->
                 <div class="product-card" data-category="hamburguesa" data-price="35.00" data-desc="Carne de res 100% a la parrilla, queso americano, lechuga, tomate, cebolla morada y pepinillos.">
-                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/e67e22/ffffff?text=Clasica'" alt="Hamburguesa Clásica">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Hamburguesa Clásica">
                     <h3>Hamburguesa Clásica</h3>
                     <p class="price">Bs. 35.00</p>
                     <div class="card-actions">
@@ -91,7 +91,7 @@
                 </div>
                 <!-- PRODUCTO 3 -->
                 <div class="product-card" data-category="hamburguesa" data-price="48.00" data-desc="Carne de res, crujiente tocino ahumado, aros de cebolla empanizados, queso cheddar y abundante salsa BBQ.">
-                    <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/e67e22/ffffff?text=Bacon+BBQ'" alt="Bacon BBQ Burger">
+                    <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Bacon BBQ Burger">
                     <h3>Bacon BBQ Burger</h3>
                     <p class="price">Bs. 48.00</p>
                     <div class="card-actions">
@@ -101,7 +101,7 @@
                 </div>
                 <!-- PRODUCTO 4 -->
                 <div class="product-card" data-category="hamburguesa" data-price="38.00" data-desc="Medallón de garbanzos y lentejas, palta fresca, espinaca, tomate y mayonesa vegana en pan artesanal.">
-                    <img src="https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/e67e22/ffffff?text=Veggie+Burger'" alt="Veggie Burger">
+                    <img src="https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Veggie Burger">
                     <h3>Veggie Burger</h3>
                     <p class="price">Bs. 38.00</p>
                     <div class="card-actions">
@@ -111,7 +111,7 @@
                 </div>
                 <!-- PRODUCTO 5 -->
                 <div class="product-card" data-category="hamburguesa" data-price="40.00" data-desc="Pechuga de pollo frita extracrujiente, ensalada de col, pepinillos dulces y mayonesa picante.">
-                    <img src="https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/e67e22/ffffff?text=Chicken+Crispy'" alt="Chicken Crispy">
+                    <img src="https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Chicken Crispy">
                     <h3>Chicken Crispy</h3>
                     <p class="price">Bs. 40.00</p>
                     <div class="card-actions">
@@ -121,7 +121,7 @@
                 </div>
                 <!-- PRODUCTO 6 -->
                 <div class="product-card" data-category="combo" data-price="62.00" data-desc="Incluye Bacon BBQ Burger + Papas Fritas medianas + Gaseosa helada de 500ml.">
-                    <img src="https://images.unsplash.com/photo-1551782450-17144efb9c50?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/e67e22/ffffff?text=Combo+Bacon'" alt="Combo Bacon BBQ">
+                    <img src="https://images.unsplash.com/photo-1551782450-17144efb9c50?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Combo Bacon BBQ">
                     <h3>Combo Bacon BBQ</h3>
                     <p class="price">Bs. 62.00</p>
                     <div class="card-actions">
@@ -131,7 +131,7 @@
                 </div>
                 <!-- PRODUCTO 7 -->
                 <div class="product-card" data-category="combo" data-price="58.00" data-desc="Incluye Doble Cheese Burger + Papas grandes con cheddar + Bebida a elección.">
-                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" onerror="this.src='https://placehold.co/600x400/e67e22/ffffff?text=Combo+Cheese'" alt="Combo Doble Cheese">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Combo Doble Cheese">
                     <h3>Combo Doble Cheese</h3>
                     <p class="price">Bs. 58.00</p>
                     <div class="card-actions">
@@ -141,7 +141,7 @@
                 </div>
                 <!-- PRODUCTO 8 -->
                 <div class="product-card" data-category="hamburguesa" data-price="44.00" data-desc="Carne de res marinada, piña asada, queso mozzarella, lechuga y glaseado dulce teriyaki.">
-                    <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90" onerror="this.src='https://placehold.co/600x400/e67e22/ffffff?text=Teriyaki+Burger'" alt="Teriyaki Burger">
+                    <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Teriyaki Burger">
                     <h3>Teriyaki Burger</h3>
                     <p class="price">Bs. 44.00</p>
                     <div class="card-actions">
@@ -231,7 +231,7 @@
             <div class="form__group"><label>Nombre Completo *</label><input type="text" id="user-name" required autocomplete="name"></div>
             <div class="form__group"><label>Teléfono *</label><input type="tel" id="user-phone" required autocomplete="tel"></div>
             <div class="form__group"><label>Dirección de Envío *</label><input type="text" id="user-address" required autocomplete="street-address"></div>
-            <button type="submit" class="btn btn--primary btn--full">Confirmar Pedido</button>
+            <fieldset><legend>Entrega</legend><label><input type="radio" name="deliveryMethod" value="delivery" checked> Delivery</label> <label><input type="radio" name="deliveryMethod" value="pickup"> Retiro en local</label></fieldset><button type="submit" class="btn btn--primary btn--full">Confirmar Pedido</button>
         </form>
     </dialog>
 
@@ -240,7 +240,7 @@
         <button id="close-tracking" class="modal__close" type="button">×</button>
         <h2 class="modal__title" style="color: var(--primary-color);">¡Pedido Confirmado!</h2>
         <div style="text-align: center;">
-            <p style="font-size: 1.1rem; margin-bottom: 1rem;">Código de tu pedido: <br><strong id="track-code" style="font-size: 1.5rem; letter-spacing: 2px;">#0000</strong></p>
+            <p style="font-size: 1.1rem; margin-bottom: 1rem;">Código de tu pedido: <br><strong id="track-code" style="font-size: 1.5rem; letter-spacing: 2px;">—</strong></p>
             <div style="background: var(--light-bg); padding: 15px; border-radius: 8px; margin-bottom: 10px;">
                 <i class="fas fa-fire" style="color: #e74c3c; font-size: 1.5rem; margin-bottom: 5px;"></i>
                 <h4>Tiempo de Preparación</h4>

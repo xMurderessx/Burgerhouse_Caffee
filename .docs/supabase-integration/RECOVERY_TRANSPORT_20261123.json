@@ -1,0 +1,26 @@
+{
+  "time": "2026-11-23T22:59:25.802Z",
+  "projectRef": "bioaxsjlbfhsgpwtuoqb",
+  "purpose": "Sin email en body: no se solicita recuperar ninguna cuenta",
+  "dns": {
+    "resolved": true
+  },
+  "node": {
+    "status": 400,
+    "code": 400,
+    "message": "Password recovery requires an email",
+    "allowOrigin": null,
+    "allowHeaders": null
+  },
+  "options": {
+    "status": 200,
+    "allowOrigin": "*",
+    "allowHeaders": "apikey,authorization,content-type,x-client-info"
+  },
+  "browser": {
+    "status": 400,
+    "code": 400,
+    "message": "Password recovery requires an email"
+  },
+  "networkFailures": []
+}

@@ -1,0 +1,85 @@
+// PostgreSQL WASM aislado. No sustituye las pruebas pendientes en Supabase Cloud.
+import { PGlite } from '@electric-sql/pglite';
+import { readFile, readdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const db = new PGlite();
+let checks = 0;
+const A = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+const B = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+const S = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+await db.exec(`create role anon; create role authenticated; create schema auth;
+create table auth.users(id uuid primary key);
+create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+grant usage on schema auth, public to anon, authenticated; grant execute on function auth.uid() to anon, authenticated;
+insert into auth.users values ('${A}'),('${B}'),('${S}');`);
+for (const file of (await readdir('supabase/migrations')).filter(f => f.endsWith('.sql')).sort()) await db.exec(await readFile(`supabase/migrations/${file}`, 'utf8'));
+assert.equal((await db.query('select count(*)::int n from public.cliente')).rows[0].n, 3); checks++;
+const newUser = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd';
+await db.query('insert into auth.users values ($1)', [newUser]);
+assert.equal((await db.query('select id_cliente from public.cliente where id_cliente=$1', [newUser])).rows.length, 1); checks++;
+assert.equal((await db.query('select count(*)::int n from public.personal')).rows[0].n, 0); checks++;
+await db.exec(await readFile('supabase/seed.sql', 'utf8'));
+const count = (await db.query('select count(*)::int n from public.producto')).rows[0].n;
+await db.exec(await readFile('supabase/seed.sql', 'utf8'));
+assert.equal((await db.query('select count(*)::int n from public.producto')).rows[0].n, count); checks++;
+const product = (await db.query("select * from producto where nombre = 'Doble Cheese Burger'")).rows[0];
+await db.query('insert into public.personal values ($1)', [S]);
+async function as(user, role = 'authenticated') {
+  await db.exec('reset role'); await db.query("select set_config('request.jwt.claim.sub',$1,false)", [user || '']); await db.exec(`set role ${role}`);
+}
+async function denied(sql, args = []) { await assert.rejects(db.query(sql, args)); checks++; }
+async function create(request = crypto.randomUUID(), qty = 2) {
+  return (await db.query('select public.crear_pedido($1::jsonb,$2,$3,$4,$5::uuid) id', [JSON.stringify([{ producto_id: product.id_producto, cantidad: qty }]), 'Dirección ficticia de prueba', 'delivery', 'cash', request])).rows[0].id;
+}
+await as(null, 'anon');
+assert.equal((await db.query('select count(*)::int n from producto')).rows[0].n, count); checks++;
+await denied('select * from pedido'); await denied('select public.cancelar_pedido($1)', [crypto.randomUUID()]);
+await as(A);
+const request = crypto.randomUUID(); const id = await create(request);
+assert.equal(await create(request), id); checks++;
+let order = (await db.query('select * from pedido where id_pedido = $1', [id])).rows[0];
+assert.equal(Number(order.total), 90); assert.equal(Number(order.costo_envio), 15); checks++;
+const line = (await db.query('select * from detalle_pedido where pedido_id = $1', [id])).rows[0];
+await db.query('select cambiar_cantidad($1,$2,3)', [id, line.id_detalle]);
+assert.equal(Number((await db.query('select total from pedido where id_pedido = $1', [id])).rows[0].total), 135); checks++;
+await denied('update pedido set total = 1 where id_pedido = $1', [id]);
+await denied('update pedido set cliente_id = $1 where id_pedido = $2', [B,id]);
+await denied('update detalle_pedido set precio_aplicado = 1 where id_detalle = $1', [line.id_detalle]);
+await denied('delete from pedido where id_pedido = $1', [id]);
+await denied('insert into personal values ($1)', [A]);
+await denied('select cambiar_estado_personal($1,$2)', [id, 'preparacion']);
+await denied('select cambiar_cantidad($1,$2,0)', [id, line.id_detalle]);
+await denied('select cambiar_cantidad($1,$2,1)', [id, crypto.randomUUID()]);
+await assert.rejects(create(crypto.randomUUID(), -1)); checks++;
+const snapshot = async () => {
+  await as(A);
+  return JSON.stringify((await db.query('select p.*, (select jsonb_agg(d order by id_detalle) from detalle_pedido d where pedido_id = p.id_pedido) as lineas from pedido p where id_pedido = $1', [id])).rows);
+};
+const before = await snapshot();
+await as(B);
+assert.equal((await db.query('select * from pedido where id_pedido = $1', [id])).rows.length, 0); checks++;
+assert.equal((await db.query('select * from detalle_pedido where pedido_id = $1', [id])).rows.length, 0); checks++;
+await denied('select cambiar_cantidad($1,$2,4)', [id,line.id_detalle]);
+await denied('select cancelar_pedido($1)', [id]);
+assert.equal(await snapshot(), before); checks++;
+await as(S);
+assert.equal((await db.query('select * from pedido where id_pedido = $1', [id])).rows.length, 1); checks++;
+await denied('select cambiar_estado_personal($1,$2)', [id, 'entregado']);
+await db.query('select cambiar_estado_personal($1,$2)', [id,'preparacion']);
+const preparation = await snapshot();
+await denied('select cambiar_cantidad($1,$2,4)', [id,line.id_detalle]);
+await denied('select cancelar_pedido($1)', [id]);
+assert.equal(await snapshot(), preparation); checks++;
+await as(S); await db.query('select cambiar_estado_personal($1,$2)', [id,'en_camino']);
+await denied('select cambiar_estado_personal($1,$2)', [id,'cancelado']);
+await db.query('select cambiar_estado_personal($1,$2)', [id,'entregado']);
+await denied('select cambiar_estado_personal($1,$2)', [id,'cancelado']);
+await as(A); const cancelId = await create(); await db.query('select cancelar_pedido($1)', [cancelId]);
+assert.equal((await db.query('select estado from pedido where id_pedido = $1', [cancelId])).rows[0].estado,'cancelado'); checks++;
+await denied('select cancelar_pedido($1)', [cancelId]);
+const staffCancel = await create(); await as(S);
+await db.query('select cambiar_estado_personal($1,$2)', [staffCancel,'preparacion']);
+await db.query('select cambiar_estado_personal($1,$2)', [staffCancel,'cancelado']);
+assert.equal((await db.query('select estado from pedido where id_pedido = $1', [staffCancel])).rows[0].estado,'cancelado'); checks++;
+await db.close();
+console.log(`${checks} comprobaciones PostgreSQL WASM correctas. Sin conexión remota. No prueba concurrencia entre sesiones ni Auth de Supabase.`);

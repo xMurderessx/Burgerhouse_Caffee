@@ -1,0 +1,5 @@
+# Configuración parcial aprobada para la fase de desarrollo; no cambia otros ajustes.
+project_id = "burgerhaus-password-only"
+
+[auth.email]
+enable_confirmations = false

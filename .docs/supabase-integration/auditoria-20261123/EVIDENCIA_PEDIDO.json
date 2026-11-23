@@ -1,0 +1,38 @@
+{
+  "projectRef": "bioaxsjlbfhsgpwtuoqb",
+  "runId": "f4352dc4-718f-4431-ab41-7a0d2d6d5e79",
+  "origen": "checkout real del navegador, antes de limpiar fixtures",
+  "cliente": "QA A; coincidencia con Auth verificada",
+  "pedido": {
+    "id_pedido": "2e3b2600-dcdf-4830-9fca-e9d8dcc550aa",
+    "fecha_hora": "2026-11-23T22:26:34.854993+00:00",
+    "estado": "pendiente",
+    "total": 125,
+    "costo_envio": 15,
+    "metodo_entrega": "delivery",
+    "metodo_pago": "cash",
+    "codigo": "BH-2E3B2600DCDF48309FCAE9D8DCC550AA",
+    "preparacion_minutos": null,
+    "transporte_minutos": null,
+    "estimacion_asignada_en": null,
+    "estimacion_asignada_por": null,
+    "estimada_para": null,
+    "detalle_pedido": [
+      {
+        "cantidad": 2,
+        "pedido_id": "2e3b2600-dcdf-4830-9fca-e9d8dcc550aa",
+        "id_detalle": "547da4d1-e66f-4758-b667-d91eaaa0eaf3",
+        "producto_id": "5691a29d-2148-4a9d-a417-de7f2d93980b",
+        "precio_aplicado": 45
+      },
+      {
+        "cantidad": 1,
+        "pedido_id": "2e3b2600-dcdf-4830-9fca-e9d8dcc550aa",
+        "id_detalle": "d72858fa-a9d8-4f08-9731-dcb76eae6650",
+        "producto_id": "f6c3d9ac-5761-4af8-8b58-e2da7740db7a",
+        "precio_aplicado": 35
+      }
+    ]
+  },
+  "nota": "Identidad/dirección/request_id ocultos; la cuenta y el pedido QA se eliminan al terminar."
+}

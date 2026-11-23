@@ -1,0 +1,9 @@
+{
+  "time": "2026-11-23T23:08:53.359Z",
+  "type": "Respuestas controladas, sin registro remoto",
+  "results": [
+    "Doble submit produce una sola petición; HTTP 429 y cuota diferenciados",
+    "Reintento inmediato bloqueado sin otro envío",
+    "Fallo de transporte controlado muestra método, endpoint y error original sin atribuir causa no observada"
+  ]
+}
