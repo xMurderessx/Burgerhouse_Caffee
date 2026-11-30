@@ -2,7 +2,7 @@
 import { mkdir, copyFile, readdir, readFile, writeFile, lstat } from 'node:fs/promises';
 import { resolve, join, extname } from 'node:path';
 const root = resolve('.'), output = resolve(root,'dist');
-const files = ['index.html','app.js','styles.css','assets/generated/supabase-client.js'];
+const files = ['index.html','app.js','styles.css','assets/generated/supabase-client.js','assets/generated/catalog.json'];
 for (const directory of ['Menú','Usuario','Contacto','Rastreo de pedido']) {
   for (const name of await readdir(directory)) if (['.html','.js','.css'].includes(extname(name))) files.push(join(directory,name));
 }

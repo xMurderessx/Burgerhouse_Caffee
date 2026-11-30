@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 const root = resolve('.');
 const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.svg':'image/svg+xml', '.ico':'image/x-icon' };
-Object.assign(types,{'.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf'});
+Object.assign(types,{'.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.json':'application/json; charset=utf-8'});
 const server = createServer(async (req,res) => {
   try {
     if (!['GET','HEAD'].includes(req.method)) { res.writeHead(405); res.end(); return; }
@@ -21,4 +21,5 @@ const server = createServer(async (req,res) => {
   } catch { res.writeHead(404); res.end('No encontrado'); }
 });
 server.on('error',error => { console.error(error.code === 'EADDRINUSE' ? 'El puerto 3000 está ocupado. Cierra el otro servidor antes de iniciar.' : error.message); process.exitCode = 1; });
-server.listen(3000,'127.0.0.1',() => console.log('Burgerhaus local: http://127.0.0.1:3000 — Supabase Cloud remoto.'));
+const port=Number(process.env.PORT || 3000);
+server.listen(port,'127.0.0.1',() => console.log(`Burgerhaus local: http://127.0.0.1:${port} — Supabase Cloud remoto.`));

@@ -1,0 +1,54 @@
+{
+  "source": "https://github.com/xMurderessx/Burgerhouse_Caffee/blob/be92d0293bafa150368250b70b61fe6db28b9876/app.js",
+  "products": [
+    {
+      "name": "Artisanal Latte",
+      "price": 30,
+      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=400",
+      "category": "bebida",
+      "description": "Espresso de origen único con leche vaporizada y arte latte."
+    },
+    {
+      "name": "Cold Brew",
+      "price": 28,
+      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=400",
+      "category": "bebida",
+      "description": "Café infusionado en frío durante 12 horas para un sabor suave y potente."
+    },
+    {
+      "name": "Coca-Cola",
+      "price": 15,
+      "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=400",
+      "category": "bebida",
+      "description": "Refresco clásico de cola."
+    },
+    {
+      "name": "Jugo Natural",
+      "price": 20,
+      "image": "https://images.unsplash.com/photo-1613478223719-2ab802602423?q=80&w=400",
+      "category": "bebida",
+      "description": "Jugo de naranja o maracuyá recién exprimido."
+    },
+    {
+      "name": "Curly Fries",
+      "price": 35,
+      "image": "https://images.unsplash.com/photo-1576107232684-1279f390859f?q=80&w=400",
+      "category": "acompanamiento",
+      "description": "Papas fritas en espiral, crujientes y perfectamente sazonadas."
+    },
+    {
+      "name": "Onion Rings",
+      "price": 30,
+      "image": "https://images.unsplash.com/photo-1639024471283-03518883512d?q=80&w=400",
+      "category": "acompanamiento",
+      "description": "Crujientes aros de cebolla con salsa especial."
+    },
+    {
+      "name": "Ensalada César",
+      "price": 45,
+      "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=400",
+      "category": "acompanamiento",
+      "description": "Lechuga romana, crutones, queso parmesano y aderezo César."
+    }
+  ]
+}

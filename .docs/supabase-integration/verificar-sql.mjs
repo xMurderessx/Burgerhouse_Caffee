@@ -7,7 +7,7 @@ let checks = 0;
 const A = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 const B = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 const S = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
-await db.exec(`create role anon; create role authenticated; create schema auth;
+await db.exec(`create role anon; create role authenticated; create role service_role; create schema auth;
 create table auth.users(id uuid primary key);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
 grant usage on schema auth, public to anon, authenticated; grant execute on function auth.uid() to anon, authenticated;
@@ -29,7 +29,7 @@ async function as(user, role = 'authenticated') {
 }
 async function denied(sql, args = []) { await assert.rejects(db.query(sql, args)); checks++; }
 async function create(request = crypto.randomUUID(), qty = 2) {
-  return (await db.query('select public.crear_pedido($1::jsonb,$2,$3,$4,$5::uuid) id', [JSON.stringify([{ producto_id: product.id_producto, cantidad: qty }]), 'Dirección ficticia de prueba', 'delivery', 'cash', request])).rows[0].id;
+  return (await db.query('select public.crear_pedido_contacto($1::jsonb,$2,$3,$4,$5::uuid,$6,$7) id', [JSON.stringify([{ producto_id: product.id_producto, cantidad: qty }]), 'Dirección ficticia de prueba', 'delivery', 'cash', request,'Cliente QA','70000000'])).rows[0].id;
 }
 await as(null, 'anon');
 assert.equal((await db.query('select count(*)::int n from producto')).rows[0].n, count); checks++;
@@ -92,5 +92,24 @@ await denied(contactSQL,[...contactArgs.slice(0,4),crypto.randomUUID(),'Cliente 
 await as(B);
 assert.equal((await db.query('select nombre_cliente,telefono_cliente from pedido where id_pedido=$1',[contactId])).rows.length,0); checks++;
 await as(null,'anon'); await denied(contactSQL,contactArgs);
+await as(A);
+await denied('select crear_pedido($1::jsonb,$2,$3,$4,$5::uuid)', contactArgs.slice(0,5));
+await denied(contactSQL,[...contactArgs.slice(0,4),crypto.randomUUID(),null,'70000000']);
+await denied(contactSQL,[...contactArgs.slice(0,4),crypto.randomUUID(),'Cliente QA',null]);
+const haus=(await db.query("select id_producto from producto where nombre='The Haus Double'")).rows[0].id_producto;
+const variantLines=JSON.stringify([{producto_id:haus,cantidad:60,personalizaciones:['sin_cebolla']},{producto_id:haus,cantidad:40}]);
+const variantArgs=[variantLines,'Local','pickup','cash',crypto.randomUUID(),'Cliente QA','70000000'];
+const variantId=(await db.query(contactSQL,variantArgs)).rows[0].id;
+const variantDetails=(await db.query('select * from detalle_pedido where pedido_id=$1 order by cantidad',[variantId])).rows;
+assert.equal(variantDetails.length,2); checks++;
+assert.deepEqual(variantDetails[1].personalizaciones,['sin_cebolla']); checks++;
+assert.equal(Number((await db.query('select total from pedido where id_pedido=$1',[variantId])).rows[0].total),9000); checks++;
+await denied('select cambiar_cantidad($1,$2,$3)',[variantId,variantDetails[0].id_detalle,41]);
+await denied(contactSQL,[JSON.stringify([{producto_id:haus,cantidad:60,personalizaciones:['sin_cebolla']},{producto_id:haus,cantidad:41}]),...variantArgs.slice(1,4),crypto.randomUUID(),...variantArgs.slice(5)]);
+await denied(contactSQL,[JSON.stringify([{producto_id:haus,cantidad:1,personalizaciones:['inventado']}]),...variantArgs.slice(1,4),crypto.randomUUID(),...variantArgs.slice(5)]);
+await db.exec('reset role');
+await denied('insert into pedido(cliente_id,direccion,metodo_entrega,metodo_pago,costo_envio,request_id) values($1,$2,$3,$4,$5,$6)',[A,'Local','pickup','cash',0,crypto.randomUUID()]);
+await db.query('update producto set disponible=false where id_producto=$1',[haus]);
+await as(A);await denied(contactSQL,[JSON.stringify([{producto_id:haus,cantidad:1}]),...variantArgs.slice(1,4),crypto.randomUUID(),...variantArgs.slice(5)]);
 await db.close();
 console.log(`${checks} comprobaciones PostgreSQL WASM correctas. Sin conexión remota. No prueba concurrencia entre sesiones ni Auth de Supabase.`);

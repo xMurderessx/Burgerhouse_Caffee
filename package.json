@@ -6,6 +6,7 @@
   "description": "Sitio web Burgerhaus & Café",
   "scripts": {
     "test:pages": "node scripts/test-pages.mjs",
+    "test:complete": "node --env-file-if-exists=.env.local scripts/test-complete-checkout.mjs",
     "report:supabase": "node scripts/report-five-tables.mjs",
     "test": "node scripts/test-local.mjs",
     "test:remote": "node --env-file-if-exists=.env.local scripts/test-remote.mjs",

@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         total.textContent = money(Number(order.total) + Number(order.costo_envio));
         document.querySelector('.item-count').textContent = order.detalle_pedido.reduce((sum, line) => sum + line.cantidad, 0) + ' unidades';
         summary.replaceChildren(); actions.replaceChildren();
-        customer.replaceChildren(text('h2', 'Cliente'), text('p', order.cliente_id === user.id ? user.email : order.cliente_id));
+        customer.replaceChildren(text('h2', 'Cliente'), text('p', order.nombre_cliente || 'Cliente'), text('p', order.telefono_cliente || ''));
         address.replaceChildren(text('h2', order.metodo_entrega === 'pickup' ? 'Retiro en local' : 'Dirección de entrega'), text('p', order.direccion), text('p', 'Pago: ' + (order.metodo_pago === 'cash' ? 'Efectivo' : 'Tarjeta (sin cobro en este sitio)')));
         const stepIndex = ['pendiente', 'preparacion', 'en_camino', 'entregado'].indexOf(order.estado);
         document.querySelectorAll('.step').forEach((step, i) => { step.classList.toggle('active', i === stepIndex); step.classList.toggle('completed', i < stepIndex); });
@@ -79,6 +79,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         for (const line of order.detalle_pedido) {
             const row = text('div', ''); row.className = 'order-item';
             row.append(text('h3', line.producto.nombre), text('p', line.cantidad + ' × ' + money(line.precio_aplicado)), text('strong', money(line.cantidad * Number(line.precio_aplicado))));
+            if (line.personalizaciones?.includes('sin_cebolla')) row.append(text('p', 'Sin cebolla'));
             if (order.estado === 'pendiente' && order.cliente_id === user.id) {
                 const quantity = document.createElement('input'); quantity.type = 'number'; quantity.min = '1'; quantity.max = '100'; quantity.step = '1'; quantity.value = line.cantidad;
                 quantity.setAttribute('aria-label', 'Cantidad de ' + line.producto.nombre);

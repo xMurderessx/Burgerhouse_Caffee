@@ -1,6 +1,7 @@
 import { build } from 'esbuild';
 import { getSupabaseConfig } from './supabase-config.mjs';
 import './prepare-icons.mjs';
+import './prepare-catalog.mjs';
 
 const { url, key } = getSupabaseConfig();
 await build({

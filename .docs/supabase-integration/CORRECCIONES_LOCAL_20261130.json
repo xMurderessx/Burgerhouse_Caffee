@@ -1,0 +1,254 @@
+{
+  "time": "2026-11-30T23:27:58.612Z",
+  "base": "http://127.0.0.1:3001/",
+  "runId": "059bbe7b-399b-4ab4-916a-4d0f21241d75",
+  "results": [
+    {
+      "test": "B: 101 clics dejan exactamente 100 unidades",
+      "passed": true
+    },
+    {
+      "test": "B: + no supera 100",
+      "passed": true
+    },
+    {
+      "test": "B: - reduce a 99",
+      "passed": true
+    },
+    {
+      "test": "B: total de 100 productos y envío",
+      "passed": true
+    },
+    {
+      "test": "B: borrador antiguo de 101 reparado",
+      "passed": true
+    },
+    {
+      "test": "B: variantes acumulan máximo 100 en la interfaz",
+      "passed": true
+    },
+    {
+      "test": "F: productos repetidos, distintos y eliminación",
+      "passed": true
+    },
+    {
+      "test": "F: explorar y añadir no exige sesión",
+      "passed": true
+    },
+    {
+      "test": "C: descripción idéntica entre catálogo y detalle",
+      "passed": true
+    },
+    {
+      "test": "C: misma imagen local real y cargada",
+      "passed": true
+    },
+    {
+      "test": "D: quitar cebolla no cambia precio",
+      "passed": true
+    },
+    {
+      "test": "D: carrito conserva Sin cebolla, extra y cantidad",
+      "passed": true
+    },
+    {
+      "test": "D: personalización visible",
+      "passed": true
+    },
+    {
+      "test": "D: personalización sobrevive a recarga",
+      "passed": true
+    },
+    {
+      "test": "E: productos históricos y metadatos completos: Menú/bebidas.html",
+      "passed": true
+    },
+    {
+      "test": "E: productos recuperados se añaden al carrito: Menú/bebidas.html",
+      "passed": true
+    },
+    {
+      "test": "E: productos históricos y metadatos completos: Menú/acompanamientos.html",
+      "passed": true
+    },
+    {
+      "test": "E: productos recuperados se añaden al carrito: Menú/acompanamientos.html",
+      "passed": true
+    },
+    {
+      "test": "E: respuesta vacía controlada muestra aviso y no permite añadir",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: absentName",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: absentPhone",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: invalidPhone",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: legacyDenied",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: tooMany",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: variants",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: invalidCustom",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: directInsert",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: orders",
+      "passed": true
+    },
+    {
+      "test": "A: trigger rechaza inserción privilegiada sin contacto",
+      "passed": true
+    },
+    {
+      "test": "F: doble clic guarda un solo pedido",
+      "passed": true
+    },
+    {
+      "test": "F: contacto persistido",
+      "passed": true
+    },
+    {
+      "test": "F: total servidor coincide con detalles e interfaz",
+      "passed": true
+    },
+    {
+      "test": "D/F: variantes distintas y Sin cebolla guardado",
+      "passed": true
+    },
+    {
+      "test": "D/F: personalización visible en confirmación",
+      "passed": true
+    },
+    {
+      "test": "F: pedido confirmado persiste al recargar",
+      "passed": true
+    },
+    {
+      "test": "Seguridad: servidor ignora precio manipulado",
+      "passed": true
+    },
+    {
+      "test": "Seguridad: reintento RPC idempotente",
+      "passed": true
+    },
+    {
+      "test": "Seguridad: actualización respeta límite acumulado",
+      "passed": true
+    },
+    {
+      "test": "Seguridad: no permite modificar precio/total directamente",
+      "passed": true
+    },
+    {
+      "test": "Seguridad: otro invitado no lee ni cancela el pedido",
+      "passed": true
+    },
+    {
+      "test": "Sin excepciones JavaScript",
+      "passed": true
+    },
+    {
+      "test": "Limpieza: conteos originales restaurados",
+      "passed": true
+    }
+  ],
+  "before": {
+    "cliente": 3,
+    "producto": 21,
+    "pedido": 4,
+    "detalle_pedido": 11,
+    "personal": 0
+  },
+  "after": {
+    "cliente": 3,
+    "producto": 21,
+    "pedido": 4,
+    "detalle_pedido": 11,
+    "personal": 0
+  },
+  "evidence": [
+    {
+      "id": "347e81c9-3402-48d0-a1e0-81801e62dbb8",
+      "total": 380,
+      "shipping": 15,
+      "details": [
+        {
+          "cantidad": 1,
+          "producto": {
+            "nombre": "The Haus Double"
+          },
+          "pedido_id": "347e81c9-3402-48d0-a1e0-81801e62dbb8",
+          "id_detalle": "1645af01-72b0-41ad-b322-3fe24e2f3406",
+          "producto_id": "22e25130-d7e7-4948-b45e-29a79ca3cb08",
+          "precio_aplicado": 90,
+          "personalizaciones": []
+        },
+        {
+          "cantidad": 2,
+          "producto": {
+            "nombre": "The Haus Double"
+          },
+          "pedido_id": "347e81c9-3402-48d0-a1e0-81801e62dbb8",
+          "id_detalle": "0089360c-0e8a-46ec-9c5d-a54934d9d607",
+          "producto_id": "22e25130-d7e7-4948-b45e-29a79ca3cb08",
+          "precio_aplicado": 90,
+          "personalizaciones": [
+            "sin_cebolla"
+          ]
+        },
+        {
+          "cantidad": 2,
+          "producto": {
+            "nombre": "Doble Cheese Burger"
+          },
+          "pedido_id": "347e81c9-3402-48d0-a1e0-81801e62dbb8",
+          "id_detalle": "8904c819-14f4-4ad3-8f05-c27f4a3b9612",
+          "producto_id": "5691a29d-2148-4a9d-a417-de7f2d93980b",
+          "precio_aplicado": 45,
+          "personalizaciones": []
+        },
+        {
+          "cantidad": 2,
+          "producto": {
+            "nombre": "Bacon"
+          },
+          "pedido_id": "347e81c9-3402-48d0-a1e0-81801e62dbb8",
+          "id_detalle": "9b208536-88b4-4346-baab-cfaec3523633",
+          "producto_id": "594f3cf5-554b-4558-88f8-ce1228331f83",
+          "precio_aplicado": 10,
+          "personalizaciones": []
+        }
+      ]
+    },
+    {
+      "id": "a429d788-2bc6-4801-98ca-acdbecb3b0a7",
+      "serverPrice": 90,
+      "serverTotal": 90,
+      "idempotent": true,
+      "quantityDenied": true,
+      "priceDenied": true,
+      "totalDenied": true
+    }
+  ],
+  "errors": []
+}

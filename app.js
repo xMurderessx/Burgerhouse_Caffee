@@ -46,9 +46,10 @@
         let cart = [];
         let catalogProducts = [];
         let linkCartItem;
+        let validateCart;
         try {
             const saved = JSON.parse(localStorage.getItem('burgerhausCart') || '[]');
-            if (Array.isArray(saved)) cart = saved.filter(item => typeof item.title === 'string' && Number.isInteger(item.quantity) && item.quantity > 0 && item.quantity <= 100 && Number.isFinite(item.price));
+            if (Array.isArray(saved)) cart = saved.filter(item => typeof item.title === 'string' && Number.isInteger(item.quantity) && item.quantity > 0 && Number.isFinite(item.price)).map(item => ({ ...item, quantity: Math.min(100, item.quantity) }));
         } catch { /* carrito local inválido */ }
         let currentProduct = {
             title: '',
@@ -175,24 +176,28 @@
             if (elements.infoPrice) elements.infoPrice.textContent = total.toFixed(2);
         }
 
-        function addToCart(title, price, quantity) {
-            if (!linkCartItem) return showNotification('Espera a que se cargue el catálogo de Supabase.', true);
+        function addToCart(title, price, quantity, personalizaciones = []) {
+            if (!linkCartItem) { showNotification('Espera a que se cargue el catálogo de Supabase.', true); return false; }
             const safeTitle = String(title || 'Producto').trim() || 'Producto';
             const safeQuantity = Math.max(1, Number.parseInt(quantity, 10) || 1);
             let linked;
-            try { linked = linkCartItem({ title: safeTitle, quantity: safeQuantity }, catalogProducts); }
-            catch (error) { return showNotification(error.message, true); }
-            const existingItem = cart.find(function (item) {
-                return JSON.stringify(item.productIds) === JSON.stringify(linked.productIds);
+            try { linked = linkCartItem({ title: safeTitle, quantity: safeQuantity, personalizaciones }, catalogProducts); }
+            catch (error) { showNotification(error.message, true); return false; }
+            const next = cart.map(item => ({ ...item }));
+            const existingItem = next.find(function (item) {
+                return JSON.stringify([item.productIds, item.personalizaciones || []]) === JSON.stringify([linked.productIds, linked.personalizaciones]);
             });
 
             if (existingItem) {
                 existingItem.quantity += safeQuantity;
             } else {
-                cart.push(linked);
+                next.push(linked);
             }
-
+            try { validateCart(next, catalogProducts); }
+            catch (error) { showNotification(error.message, true); return false; }
+            cart = next;
             renderCart();
+            return true;
         }
 
         function createCartButton(label, action, index, className) {
@@ -286,7 +291,8 @@
             if (!Number.isInteger(index) || !cart[index]) return;
 
             if (action === 'increase') {
-                if (cart[index].quantity >= 100) return showNotification('El máximo es 100 unidades por producto.', true);
+                try { validateCart(cart.map((item, i) => ({ ...item, quantity: item.quantity + (i === index ? 1 : 0) })), catalogProducts); }
+                catch (error) { return showNotification(error.message, true); }
                 cart[index].quantity += 1;
             } else if (action === 'decrease') {
                 if (cart[index].quantity > 1) {
@@ -337,12 +343,15 @@
                 });
 
                 productCards.forEach(function (card) {
-                    const matchesFilter = filter === 'all' || card.getAttribute('data-category') === filter;
+                    const matchesFilter = card.dataset.available !== 'false' && (filter === 'all' || card.getAttribute('data-category') === filter);
                     card.style.display = matchesFilter ? 'flex' : 'none';
                 });
             });
         });
 
+        const detailPurchase = document.getElementById('product-detail-add-to-cart');
+        if (detailPurchase) detailPurchase.disabled = true;
+        document.querySelectorAll('.product-detail__qty-btn').forEach(button => { button.disabled = true; });
         document.querySelectorAll('.btn-add').forEach(function (button) {
             button.disabled = true;
             button.addEventListener('click', function (event) {
@@ -350,7 +359,7 @@
                 const card = target ? target.closest('.product-card') : null;
                 const product = getCardData(card);
 
-                addToCart(product.title, product.price, 1);
+                if (!addToCart(product.title, product.price, 1)) return;
                 showNotification(`\u00a1${product.title} anadido al carrito!`, false);
             });
         });
@@ -380,6 +389,8 @@
                 }
 
                 if (elements.cartError) elements.cartError.classList.add('hidden');
+                try { if (!validateCart) throw new Error('Espera a que se cargue el catálogo.'); validateCart(cart, catalogProducts); }
+                catch (error) { showNotification(error.message, true); return; }
                 if (elements.cartDrawer) elements.cartDrawer.classList.remove('open');
 
                 if (!openDialog(elements.checkoutModal)) {
@@ -435,8 +446,7 @@
             });
         }
 
-        document.querySelectorAll('.btn-info').forEach(function (button) {
-            button.addEventListener('click', function (event) {
+        function openProductInfo(event) {
                 const target = event.currentTarget instanceof Element ? event.currentTarget : null;
                 const card = target ? target.closest('.product-card') : null;
                 const product = getCardData(card);
@@ -452,6 +462,8 @@
 
                 extraCheckboxes.forEach(function (checkbox) {
                     checkbox.checked = false;
+                    const label = checkbox.closest('label');
+                    if (label) label.hidden = ['bebida', 'acompanamiento'].includes(card?.dataset.category);
                 });
 
                 updateInfoModalPrice();
@@ -459,8 +471,8 @@
                 if (!openDialog(elements.infoModal)) {
                     showNotification('No fue posible abrir los detalles del producto.', true);
                 }
-            });
-        });
+        }
+        document.querySelectorAll('.btn-info').forEach(button => button.addEventListener('click', openProductInfo));
 
         if (elements.infoCloseButton) {
             elements.infoCloseButton.addEventListener('click', function () {
@@ -470,6 +482,7 @@
 
         if (elements.infoIncrementButton) {
             elements.infoIncrementButton.addEventListener('click', function () {
+                if (currentProduct.quantity >= 100) return showNotification('Máximo 100 unidades por producto.', true);
                 currentProduct.quantity += 1;
                 updateInfoModalPrice();
             });
@@ -506,7 +519,7 @@
                     : currentProduct.title;
                 const unitPrice = currentProduct.basePrice + getExtraTotal();
 
-                addToCart(itemName, unitPrice, currentProduct.quantity);
+                if (!addToCart(itemName, unitPrice, currentProduct.quantity)) return;
                 closeDialog(elements.infoModal);
                 showNotification(`\u00a1${currentProduct.title} anadido al pedido!`, false);
             });
@@ -547,10 +560,10 @@
             const products = await api.catalogo();
             catalogProducts = products;
             linkCartItem = api.vincularItem;
-            for (const item of cart) {
-                try { Object.assign(item, linkCartItem(item, products)); }
-                catch { /* Se conserva el borrador para permitir retirarlo; checkout lo rechaza. */ }
-            }
+            validateCart = api.lineasCarrito;
+            const oldCart = JSON.stringify(cart.map(item => [item.productIds, item.quantity]));
+            cart = api.normalizarCarrito(cart, products);
+            if (oldCart !== JSON.stringify(cart.map(item => [item.productIds, item.quantity])) && oldCart !== '[]') showNotification('Actualizamos tu carrito: máximo 100 unidades por producto y solo productos disponibles.', true);
             for (const checkbox of extraCheckboxes) {
                 const name = checkbox.closest('label')?.textContent.split('(')[0].trim();
                 const product = products.find(p => p.nombre === name);
@@ -558,44 +571,55 @@
             }
             renderCart();
             const grid = document.getElementById('menu-grid');
+            if (grid && productCards.length) {
+                const template = productCards[0];
+                for (const product of products.filter(product => product.categoria !== 'extra')) {
+                    if (productCards.some(card => card.querySelector('h3')?.textContent.trim() === product.nombre)) continue;
+                    const card = template.cloneNode(true);
+                    card.dataset.category = product.categoria;
+                    card.dataset.desc = product.descripcion || '';
+                    card.querySelector('h3').textContent = product.nombre;
+                    const image = card.querySelector('img'); image.src = new URL(product.imagen, appRoot).href; image.alt = product.nombre;
+                    image.onerror = () => { image.onerror = null; image.src = new URL('assets/product-placeholder.svg', appRoot).href; };
+                    card.querySelector('.btn-add').onclick = () => { if (addToCart(product.nombre, Number(product.precio_catalogo), 1)) showNotification('Producto añadido al carrito.', false); };
+                    card.querySelector('.btn-info').onclick = product.nombre === 'The Haus Double'
+                        ? () => { window.location.href = new URL('Menú/detalle-producto.html', appRoot).href; }
+                        : openProductInfo;
+                    productCards.push(card);grid.append(card);
+                }
+            }
             if (grid && productCards.length === 0) {
                 // Reutilizar las imágenes y descripciones existentes de la portada.
                 const metadata = new Map();
                 try {
-                    const response = await fetch(new URL('index.html', appRoot));
+                    const response = await fetch(new URL('assets/generated/catalog.json', appRoot));
                     if (response.ok) {
-                        const home = new DOMParser().parseFromString(await response.text(), 'text/html');
-                        home.querySelectorAll('.product-card').forEach(card => metadata.set(card.querySelector('h3')?.textContent.trim(), {
-                            image: card.querySelector('img')?.getAttribute('src'), description: card.dataset.desc
-                        }));
+                        Object.entries(await response.json()).forEach(([name, data]) => metadata.set(name, data));
                     }
                 } catch { /* El catálogo remoto sigue disponible. */ }
                 const path = decodeURIComponent(window.location.pathname);
-                const extras = ['Doble Queso', 'Tocino Adicional', 'Carne Extra', 'Bacon', 'Aguacate'];
+                const category = path.endsWith('/combos.html') ? 'combo' : path.endsWith('/hamburguesas.html') ? 'hamburguesa' : path.endsWith('/bebidas.html') ? 'bebida' : path.endsWith('/acompanamientos.html') ? 'acompanamiento' : null;
                 const visible = products.filter(product => {
-                    if (extras.includes(product.nombre)) return false;
-                    if (path.endsWith('/combos.html')) return product.nombre.startsWith('Combo ');
-                    if (path.endsWith('/hamburguesas.html')) return !product.nombre.startsWith('Combo ');
-                    return false; // El repositorio no contiene catálogo de bebidas/acompañamientos.
+                    return product.categoria === category;
                 });
                 grid.replaceChildren();
                 if (!visible.length) {
                     const empty = document.createElement('p');
-                    empty.textContent = 'No hay productos disponibles en esta categoría.';
+                    empty.textContent = 'Esta categoría todavía no tiene productos disponibles. Puedes elegir hamburguesas y combos del menú.';
                     grid.append(empty);
                 }
                 for (const product of visible) {
                     const card = document.createElement('article');
                     card.className = 'product-card';
                     const title = document.createElement('h3'); title.textContent = product.nombre;
-                    const details = metadata.get(product.nombre);
+                    const details = { description: product.descripcion || metadata.get(product.nombre)?.description, image: product.imagen || metadata.get(product.nombre)?.image };
                     const image = document.createElement('img'); image.alt = product.nombre;
                     image.src = details?.image ? new URL(details.image, appRoot).href : new URL('assets/product-placeholder.svg', appRoot).href;
                     image.onerror = () => { image.onerror = null; image.src = new URL('assets/product-placeholder.svg', appRoot).href; };
                     const description = document.createElement('p'); description.textContent = details?.description || '';
                     const price = document.createElement('p'); price.className = 'price'; price.textContent = formatPrice(Number(product.precio_catalogo));
                     const add = document.createElement('button'); add.className = 'btn btn--primary'; add.textContent = 'Añadir al pedido';
-                    add.onclick = () => { addToCart(product.nombre, Number(product.precio_catalogo), 1); showNotification('Producto añadido al carrito.', false); };
+                    add.onclick = () => { if (addToCart(product.nombre, Number(product.precio_catalogo), 1)) showNotification('Producto añadido al carrito.', false); };
                     card.append(image, title, description, price, add); grid.append(card);
                 }
             }
@@ -615,19 +639,24 @@
                     document.getElementById('product-detail-total').textContent = formatPrice((Number(product.precio_catalogo) + chosen().reduce((sum, p) => sum + Number(p.precio_catalogo), 0)) * quantity);
                 };
                 document.querySelectorAll('.product-detail__qty-btn').forEach(button => button.onclick = () => {
+                    if (button.dataset.action === 'increase' && quantity >= 100) return showNotification('Máximo 100 unidades por producto.', true);
                     quantity = Math.max(1, Math.min(100, quantity + (button.dataset.action === 'increase' ? 1 : -1))); update();
                 });
                 document.querySelectorAll('[name="extra"]').forEach(el => el.onchange = update);
                 detailAdd.onclick = () => {
-                    if (document.querySelector('[name="remove"]:checked')) return showNotification('La opción de quitar ingredientes aún no admite pedidos remotos.', true);
                     const extras = chosen();
-                    addToCart(name + (extras.length ? ` (+ ${extras.map(p => p.nombre).join(', ')})` : ''), Number(product.precio_catalogo) + extras.reduce((sum, p) => sum + Number(p.precio_catalogo), 0), quantity);
+                    const custom = document.querySelector('[name="remove"][value="onion"]:checked') ? ['sin_cebolla'] : [];
+                    if (!addToCart(name + (extras.length ? ` (+ ${extras.map(p => p.nombre).join(', ')})` : ''), Number(product.precio_catalogo) + extras.reduce((sum, p) => sum + Number(p.precio_catalogo), 0), quantity, custom)) return;
                     showNotification('Producto añadido al carrito.', false);
                 };
                 update();
+                detailAdd.disabled = false;
+                document.querySelectorAll('.product-detail__qty-btn').forEach(button => { button.disabled = false; });
             }
             for (const card of productCards) {
                 const product = products.find(p => p.nombre === card.querySelector('h3')?.textContent.trim());
+                card.dataset.available = product ? 'true' : 'false';
+                if (!product) { card.style.display = 'none'; continue; }
                 if (product) {
                     card.dataset.price = product.precio_catalogo;
                     card.querySelectorAll('.btn-add').forEach(button => { button.disabled = false; });
@@ -635,6 +664,7 @@
                     if (price) price.textContent = formatPrice(Number(product.precio_catalogo));
                 }
             }
+            document.body.dataset.catalogReady = 'true';
             const { data, error: sessionError } = await api.supabase.auth.getUser();
             if (sessionError && sessionError.name !== 'AuthSessionMissingError') throw new Error(api.authErrorMessage(sessionError, 'verificar la sesión después de abrir la página'));
             const area = document.getElementById('user-area');
