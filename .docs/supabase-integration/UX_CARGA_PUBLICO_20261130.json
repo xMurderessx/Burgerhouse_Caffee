@@ -1,0 +1,47 @@
+{
+  "time": "2026-11-30T23:52:01.928Z",
+  "base": "https://xmurderessx.github.io/Burgerhouse_Caffee/",
+  "results": [
+    {
+      "test": "Carga visible mientras se espera a Supabase",
+      "passed": true
+    },
+    {
+      "test": "No permite añadir productos sin cargar",
+      "passed": true
+    },
+    {
+      "test": "Mensaje respeta colores del tema",
+      "passed": true
+    },
+    {
+      "test": "Mensaje desaparece automáticamente",
+      "passed": true
+    },
+    {
+      "test": "Añadir se habilita con catálogo disponible",
+      "passed": true
+    },
+    {
+      "test": "Error de catálogo se distingue de carga",
+      "passed": true
+    },
+    {
+      "test": "Catálogo fallido mantiene Añadir bloqueado",
+      "passed": true
+    },
+    {
+      "test": "Carga no queda indefinida: plazo de 20 segundos",
+      "passed": true
+    },
+    {
+      "test": "Respuesta tardía no activa controles después del error",
+      "passed": true
+    },
+    {
+      "test": "Sin excepciones JavaScript",
+      "passed": true
+    }
+  ],
+  "errors": []
+}
