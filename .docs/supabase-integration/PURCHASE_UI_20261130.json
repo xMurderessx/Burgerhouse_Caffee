@@ -1,0 +1,19 @@
+{
+  "base": "https://xmurderessx.github.io/Burgerhouse_Caffee/",
+  "results": [
+    "Productos iguales y distintos",
+    "Aumentar cantidad",
+    "Disminuir cantidad",
+    "Subtotal exacto",
+    "Total con envío",
+    "Eliminar producto",
+    "Recojo sin envío",
+    "Teléfono inválido no crea pedido",
+    "Menú/hamburguesas.html imágenes",
+    "Menú/hamburguesas.html descripciones",
+    "Menú/combos.html imágenes",
+    "Menú/combos.html descripciones",
+    "Sin excepciones JavaScript"
+  ],
+  "errors": []
+}

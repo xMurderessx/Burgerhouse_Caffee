@@ -40,3 +40,13 @@ npm.cmd run build:pages
 `test` es local. `check:supabase` consulta el remoto sin modificarlo. `build:pages` genera `dist` sin publicar. Las pruebas remotas con cuentas/pedidos QA requieren autorización del operador; crean y limpian exclusivamente sus fixtures y no deben ejecutarse como una comprobación inocua de solo lectura.
 
 Guías: [compras como invitado](COMPRAS_INVITADO_20261123.md), [configuración](SUPABASE_SETUP.md), [auditoría funcional](AUDITORIA_FUNCIONAL_20261123.md), [recuperación](INFORME_RECUPERACION_20261123.md).
+
+## Publicación en GitHub Pages
+
+El workflow `.github/workflows/pages.yml` ejecuta las pruebas, compila el cliente Supabase y publica únicamente `dist`. GitHub Pages debe usar **GitHub Actions**, porque publicar directamente la raíz de `main` omite el cliente generado que está excluido de Git.
+
+Variables del repositorio (Settings → Secrets and variables → Actions → Variables): `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`. Ambas son públicas; nunca introducir claves administrativas. La configuración de `.env.local` sirve para desarrollo y no se sube a GitHub. Estas variables y Pages quedaron configurados el 30 de noviembre de 2026.
+
+La migración `20261130000100_contacto_pedido.sql`, ya aplicada en este proyecto, agrega contacto por pedido y la RPC transaccional `crear_pedido_contacto`. Mantiene RLS y la consulta de precios en servidor. Por compatibilidad con el esquema existente, `pedido.total` representa productos; `costo_envio` se suma al presentar el importe final.
+
+Informe y evidencia: [verificación de producción del 30 de noviembre](INFORME_FUNCIONAMIENTO_20261130.md).

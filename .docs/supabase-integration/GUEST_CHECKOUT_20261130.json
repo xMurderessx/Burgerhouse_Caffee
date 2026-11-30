@@ -1,0 +1,84 @@
+{
+  "time": "2026-11-30T23:03:00.877Z",
+  "base": "https://xmurderessx.github.io/Burgerhouse_Caffee/",
+  "projectRef": "bioaxsjlbfhsgpwtuoqb",
+  "runId": "25334b15-f61c-405c-902d-16d2d30bb981",
+  "results": [
+    {
+      "test": "Añadir al carrito no exige ni crea sesión",
+      "state": "aprobado"
+    },
+    {
+      "test": "Pedido real sin visitar el formulario de acceso",
+      "state": "aprobado"
+    },
+    {
+      "test": "Cliente invitado coincide con propietario",
+      "state": "aprobado"
+    },
+    {
+      "test": "Nombre y teléfono guardados en el pedido",
+      "state": "aprobado"
+    },
+    {
+      "test": "Dos clics guardan un solo pedido",
+      "state": "aprobado"
+    },
+    {
+      "test": "Detalle, precio y total correctos",
+      "state": "aprobado"
+    },
+    {
+      "test": "Invitado sin privilegios de personal",
+      "state": "aprobado"
+    },
+    {
+      "test": "Rastreo sigue disponible al actualizar",
+      "state": "aprobado"
+    },
+    {
+      "test": "Otro navegador obtiene un invitado distinto",
+      "state": "aprobado"
+    },
+    {
+      "test": "Otro invitado no lee ni cancela el pedido",
+      "state": "aprobado"
+    },
+    {
+      "test": "Pedido de A permanece pendiente",
+      "state": "aprobado"
+    },
+    {
+      "test": "Conteos iniciales restaurados tras limpiar QA",
+      "state": "aprobado"
+    }
+  ],
+  "orderEvidence": {
+    "id": "cc19bb9e-b856-4868-b171-58cd0dc93bc0",
+    "total": 90,
+    "shipping": 15,
+    "lines": [
+      {
+        "product": "5691a29d-2148-4a9d-a417-de7f2d93980b",
+        "quantity": 2,
+        "price": 45
+      }
+    ]
+  },
+  "before": {
+    "cliente": 3,
+    "producto": 14,
+    "pedido": 4,
+    "detalle_pedido": 11,
+    "personal": 0
+  },
+  "after": {
+    "cliente": 3,
+    "producto": 14,
+    "pedido": 4,
+    "detalle_pedido": 11,
+    "personal": 0
+  },
+  "cleaned": true,
+  "note": "Navegadores aislados sin correo/contraseña. Solo fixtures nuevas marcadas; tablas y RLS conservados. Pedido QA eliminado después de verificar persistencia."
+}
