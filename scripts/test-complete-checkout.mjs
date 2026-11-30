@@ -107,7 +107,18 @@ try{
  check('A: trigger rechaza inserción privilegiada sin contacto',!!incomplete.error);
 
  stage='F: compra real';await go('index.html');await page.locator('.btn-add:enabled').first().waitFor();await page.click('#cart-toggle-btn');await page.click('#checkout-btn');
+ const draftBeforeFailure=JSON.stringify(await cart());
+ await page.locator('#checkout-form [type="submit"]').click();
+ check('UX B: datos obligatorios incompletos impiden confirmar',await page.locator('#checkout-form').evaluate(form=>!form.checkValidity())&&!page.url().includes('orderId=')&&JSON.stringify(await cart())===draftBeforeFailure);
  await page.fill('#user-name','QA completo '+runId.slice(0,8));await page.fill('#user-phone','70000000');await page.fill('#user-address','Prueba técnica controlada - no preparar');
+ let failedRequests=0;
+ const saveFailure=async route=>{failedRequests++;await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({message:'No se pudo guardar el pedido de prueba. Inténtalo nuevamente.',code:'QA_SAVE_FAILURE'})});};
+ await page.route('**/rest/v1/rpc/crear_pedido_contacto',saveFailure);
+ await page.locator('#checkout-form [type="submit"]').evaluate(button=>{button.click();button.click();});
+ await page.getByText('No se pudo guardar el pedido de prueba. Inténtalo nuevamente.',{exact:true}).waitFor();
+ check('UX B: error de guardado conserva carrito y no confirma',failedRequests===1&&!page.url().includes('orderId=')&&JSON.stringify(await cart())===draftBeforeFailure);
+ check('UX B: el error no creó pedidos reales',await page.evaluate(async()=>!(await(await import(globalThis.qaApiUrl)).pedidos()).length));
+ await page.unroute('**/rest/v1/rpc/crear_pedido_contacto',saveFailure);
  await page.locator('#checkout-form [type="submit"]').evaluate(button=>{button.click();button.click();});
  await page.waitForURL(/orderId=/,{waitUntil:'domcontentloaded'});await page.getByText('Datos consultados y verificados.',{exact:true}).waitFor();
  const id=new URL(page.url()).searchParams.get('orderId');
@@ -115,6 +126,8 @@ try{
  const order=saved.order;evidence.push({id,total:order.total,shipping:order.costo_envio,details:order.detalle_pedido});
  check('F: doble clic guarda un solo pedido',saved.orders.length===1);
  check('F: contacto persistido',order.nombre_cliente==='QA completo '+runId.slice(0,8)&&order.telefono_cliente==='70000000');
+ check('UX A: confirmación muestra el código real de Supabase',(await page.locator('.status-note').textContent()).includes('¡Tu pedido se registró correctamente!')&&(await page.locator('.status-note').textContent()).includes(order.codigo));
+ check('UX A: carrito vacío únicamente tras éxito',(await cart()).length===0);
  check('F: total servidor coincide con detalles e interfaz',Number(order.total)===380&&Number(order.costo_envio)===15);
  check('D/F: variantes distintas y Sin cebolla guardado',order.detalle_pedido.filter(line=>line.producto.nombre==='The Haus Double').length===2&&order.detalle_pedido.some(line=>line.personalizaciones.includes('sin_cebolla')&&line.cantidad===2&&Number(line.precio_aplicado)===90));
  check('D/F: personalización visible en confirmación',await page.getByText('Sin cebolla',{exact:true}).count()===1);
@@ -153,6 +166,6 @@ finally{
  const after=await counts();check('Limpieza: conteos originales restaurados',JSON.stringify(before)===JSON.stringify(after));
  await mkdir('.docs/supabase-integration',{recursive:true});
  const suffix=new URL(base).hostname==='127.0.0.1'?'LOCAL':'PUBLICO';
- await writeFile(`.docs/supabase-integration/CORRECCIONES_${suffix}_20261130.json`,JSON.stringify({time:new Date().toISOString(),base,runId,results,before,after,evidence,errors},null,2));
+ await writeFile(`.docs/supabase-integration/UX_COMPRA_${suffix}_20261130.json`,JSON.stringify({time:new Date().toISOString(),base,runId,results,before,after,evidence,errors},null,2));
  console.log(JSON.stringify({base,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed).length,qaOrders:evidence.map(row=>row.id)},null,2));
 }

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import './test-cart.mjs';
 import './test-auth-errors.mjs';
 const files = ['app.js','Usuario/login.js','Rastreo de pedido/rastreo.js','lib/supabase-api.js','lib/supabase-client.js','scripts/serve.mjs','scripts/build-pages.mjs','scripts/test-remote.mjs','scripts/report-five-tables.mjs','.docs/supabase-integration/verificar-remoto.mjs'];
-files.push('scripts/prepare-catalog.mjs','scripts/test-complete-checkout.mjs');
+files.push('scripts/prepare-catalog.mjs','scripts/test-complete-checkout.mjs','scripts/test-menu-loading.mjs');
 for (const file of files) execFileSync(process.execPath,['--check',file],{stdio:'inherit',windowsHide:true});
 process.env.SUPABASE_URL = 'https://example.supabase.co';
 process.env.SUPABASE_PUBLISHABLE_KEY = 'sb_secret_invalid';

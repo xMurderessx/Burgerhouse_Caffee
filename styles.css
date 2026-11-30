@@ -214,6 +214,9 @@ button:disabled { opacity: .6; cursor: wait; }
 body.dark-mode .order-card,body.dark-mode .status-card,body.dark-mode .support-card,body.dark-mode .auth-container{background:var(--white);color:var(--text-color)}
 
 /* Navegación por pictogramas: el alcance se limita al encabezado. */
+.menu-status { margin:1rem 0; padding:.75rem 1rem; border-left:3px solid var(--primary-color); border-radius:6px; background:var(--light-bg); color:var(--text-color); }
+.menu-status[data-state="error"] { border-left-color:var(--danger-color); }
+.menu-status[hidden] { display:none; }
 .header { background:#20252b; color:#f4f4f4; }
 .header .header__logo { color:#fff; white-space:nowrap; }
 .header .header__actions { gap:.6rem; }

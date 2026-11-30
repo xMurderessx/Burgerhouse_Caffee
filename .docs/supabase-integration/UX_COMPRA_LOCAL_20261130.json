@@ -1,0 +1,282 @@
+{
+  "time": "2026-11-30T23:49:22.208Z",
+  "base": "http://127.0.0.1:3001/",
+  "runId": "43a0962b-04c2-4a33-b521-e36531da74e9",
+  "results": [
+    {
+      "test": "E: precios, descripciones, imágenes, categorías y disponibilidad coinciden con la fuente histórica",
+      "passed": true
+    },
+    {
+      "test": "E: portada muestra los 16 productos y filtros de todas las categorías",
+      "passed": true
+    },
+    {
+      "test": "B: 101 clics dejan exactamente 100 unidades",
+      "passed": true
+    },
+    {
+      "test": "B: + no supera 100",
+      "passed": true
+    },
+    {
+      "test": "B: - reduce a 99",
+      "passed": true
+    },
+    {
+      "test": "B: total de 100 productos y envío",
+      "passed": true
+    },
+    {
+      "test": "B: borrador antiguo de 101 reparado",
+      "passed": true
+    },
+    {
+      "test": "B: variantes acumulan máximo 100 en la interfaz",
+      "passed": true
+    },
+    {
+      "test": "F: productos repetidos, distintos y eliminación",
+      "passed": true
+    },
+    {
+      "test": "F: explorar y añadir no exige sesión",
+      "passed": true
+    },
+    {
+      "test": "C: descripción idéntica entre catálogo y detalle",
+      "passed": true
+    },
+    {
+      "test": "C: misma imagen local real y cargada",
+      "passed": true
+    },
+    {
+      "test": "D: quitar cebolla no cambia precio",
+      "passed": true
+    },
+    {
+      "test": "D: carrito conserva Sin cebolla, extra y cantidad",
+      "passed": true
+    },
+    {
+      "test": "D: personalización visible",
+      "passed": true
+    },
+    {
+      "test": "D: personalización sobrevive a recarga",
+      "passed": true
+    },
+    {
+      "test": "E: productos históricos y metadatos completos: Menú/bebidas.html",
+      "passed": true
+    },
+    {
+      "test": "E: productos recuperados se añaden al carrito: Menú/bebidas.html",
+      "passed": true
+    },
+    {
+      "test": "E: productos históricos y metadatos completos: Menú/acompanamientos.html",
+      "passed": true
+    },
+    {
+      "test": "E: productos recuperados se añaden al carrito: Menú/acompanamientos.html",
+      "passed": true
+    },
+    {
+      "test": "E: respuesta vacía controlada muestra aviso y no permite añadir",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: absentName",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: absentPhone",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: invalidPhone",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: legacyDenied",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: tooMany",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: variants",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: invalidCustom",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: directInsert",
+      "passed": true
+    },
+    {
+      "test": "A/seguridad: orders",
+      "passed": true
+    },
+    {
+      "test": "A: trigger rechaza inserción privilegiada sin contacto",
+      "passed": true
+    },
+    {
+      "test": "UX B: datos obligatorios incompletos impiden confirmar",
+      "passed": true
+    },
+    {
+      "test": "UX B: error de guardado conserva carrito y no confirma",
+      "passed": true
+    },
+    {
+      "test": "UX B: el error no creó pedidos reales",
+      "passed": true
+    },
+    {
+      "test": "F: doble clic guarda un solo pedido",
+      "passed": true
+    },
+    {
+      "test": "F: contacto persistido",
+      "passed": true
+    },
+    {
+      "test": "UX A: confirmación muestra el código real de Supabase",
+      "passed": true
+    },
+    {
+      "test": "UX A: carrito vacío únicamente tras éxito",
+      "passed": true
+    },
+    {
+      "test": "F: total servidor coincide con detalles e interfaz",
+      "passed": true
+    },
+    {
+      "test": "D/F: variantes distintas y Sin cebolla guardado",
+      "passed": true
+    },
+    {
+      "test": "D/F: personalización visible en confirmación",
+      "passed": true
+    },
+    {
+      "test": "F: pedido confirmado persiste al recargar",
+      "passed": true
+    },
+    {
+      "test": "Seguridad: servidor ignora precio manipulado",
+      "passed": true
+    },
+    {
+      "test": "Seguridad: reintento RPC idempotente",
+      "passed": true
+    },
+    {
+      "test": "Seguridad: actualización respeta límite acumulado",
+      "passed": true
+    },
+    {
+      "test": "Seguridad: no permite modificar precio/total directamente",
+      "passed": true
+    },
+    {
+      "test": "Seguridad: otro invitado no lee ni cancela el pedido",
+      "passed": true
+    },
+    {
+      "test": "Sin excepciones JavaScript",
+      "passed": true
+    },
+    {
+      "test": "Limpieza: conteos originales restaurados",
+      "passed": true
+    }
+  ],
+  "before": {
+    "cliente": 3,
+    "producto": 21,
+    "pedido": 4,
+    "detalle_pedido": 11,
+    "personal": 0
+  },
+  "after": {
+    "cliente": 3,
+    "producto": 21,
+    "pedido": 4,
+    "detalle_pedido": 11,
+    "personal": 0
+  },
+  "evidence": [
+    {
+      "id": "80d92154-8651-4b14-83f3-c1a5e1878c78",
+      "total": 380,
+      "shipping": 15,
+      "details": [
+        {
+          "cantidad": 1,
+          "producto": {
+            "nombre": "The Haus Double"
+          },
+          "pedido_id": "80d92154-8651-4b14-83f3-c1a5e1878c78",
+          "id_detalle": "083b616c-4d5d-4d5c-82a2-d7e631c2c875",
+          "producto_id": "22e25130-d7e7-4948-b45e-29a79ca3cb08",
+          "precio_aplicado": 90,
+          "personalizaciones": []
+        },
+        {
+          "cantidad": 2,
+          "producto": {
+            "nombre": "The Haus Double"
+          },
+          "pedido_id": "80d92154-8651-4b14-83f3-c1a5e1878c78",
+          "id_detalle": "50d27f06-d7b6-4721-a12b-0a74f0267ad6",
+          "producto_id": "22e25130-d7e7-4948-b45e-29a79ca3cb08",
+          "precio_aplicado": 90,
+          "personalizaciones": [
+            "sin_cebolla"
+          ]
+        },
+        {
+          "cantidad": 2,
+          "producto": {
+            "nombre": "Doble Cheese Burger"
+          },
+          "pedido_id": "80d92154-8651-4b14-83f3-c1a5e1878c78",
+          "id_detalle": "87b524a4-65ca-4e28-934d-28226adfc2cc",
+          "producto_id": "5691a29d-2148-4a9d-a417-de7f2d93980b",
+          "precio_aplicado": 45,
+          "personalizaciones": []
+        },
+        {
+          "cantidad": 2,
+          "producto": {
+            "nombre": "Bacon"
+          },
+          "pedido_id": "80d92154-8651-4b14-83f3-c1a5e1878c78",
+          "id_detalle": "13f2f7d1-98eb-4726-b620-c989f0b7c48d",
+          "producto_id": "594f3cf5-554b-4558-88f8-ce1228331f83",
+          "precio_aplicado": 10,
+          "personalizaciones": []
+        }
+      ]
+    },
+    {
+      "id": "b225b586-cea5-4d0a-b296-382f9e7b32a2",
+      "serverPrice": 90,
+      "serverTotal": 90,
+      "idempotent": true,
+      "quantityDenied": true,
+      "priceDenied": true,
+      "totalDenied": true
+    }
+  ],
+  "errors": []
+}

@@ -64,6 +64,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     function render(order) {
         currentOrder=order; copyCode.hidden=false;
         display.textContent = order.codigo; input.value = order.codigo;
+        document.querySelector('.status-note').textContent = order.estado === 'cancelado'
+            ? `Este pedido está cancelado. Número de pedido: ${order.codigo}`
+            : `¡Tu pedido se registró correctamente! Tu número de pedido es: ${order.codigo}`;
+        document.querySelector('.status-note').setAttribute('role', 'status');
         estimateInfo.textContent=order.estimada_para ? `Preparación estimada: ${order.preparacion_minutos} min · Transporte estimado: ${order.transporte_minutos} min · Objetivo: ${date(order.estimada_para)}. Estimación, no garantía.` : 'Personal aún no ha asignado una estimación.';
         tick();
         orderDate.dateTime = order.fecha_hora; orderDate.textContent = 'Fecha: ' + date(order.fecha_hora) + ' (Bolivia)';

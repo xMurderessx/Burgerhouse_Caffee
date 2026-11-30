@@ -556,8 +556,19 @@
         if(localStorage.getItem('burgerhausTheme')==='dark')document.body.classList.add('dark-mode');
         document.getElementById('cart-tax')?.closest('.summary__row')?.remove();
         elements.checkoutForm?.querySelectorAll('[name="deliveryMethod"]').forEach(input => input.addEventListener('change', renderCart));
-        loadApi().then(async api => {
-            const products = await api.catalogo();
+        const menuHost = document.getElementById('menu-grid') || document.querySelector('.product-detail__container');
+        if (elements.infoAddButton) elements.infoAddButton.disabled = true;
+        const menuStatus = document.createElement('p');
+        menuStatus.id = 'menu-loading-status'; menuStatus.className = 'menu-status';
+        menuStatus.setAttribute('role', 'status'); menuStatus.setAttribute('aria-live', 'polite');
+        menuStatus.textContent = 'Cargando nuestro menú…';
+        if (menuHost) { menuHost.before(menuStatus); menuHost.setAttribute('aria-busy', 'true'); }
+        let menuTimeout;
+        const menuRequest = loadApi().then(async api => ({ api, products: await api.catalogo() }));
+        const menuDeadline = new Promise((_, reject) => {
+            menuTimeout = setTimeout(() => reject(new Error('El menú está tardando demasiado en cargar. Comprueba tu conexión y recarga la página.')), 20000);
+        });
+        Promise.race([menuRequest, menuDeadline]).finally(() => clearTimeout(menuTimeout)).then(async ({ api, products }) => {
             catalogProducts = products;
             linkCartItem = api.vincularItem;
             validateCart = api.lineasCarrito;
@@ -592,7 +603,7 @@
                 // Reutilizar las imágenes y descripciones existentes de la portada.
                 const metadata = new Map();
                 try {
-                    const response = await fetch(new URL('assets/generated/catalog.json', appRoot));
+                    const response = await fetch(new URL('assets/generated/catalog.json', appRoot), { signal: AbortSignal.timeout(8000) });
                     if (response.ok) {
                         Object.entries(await response.json()).forEach(([name, data]) => metadata.set(name, data));
                     }
@@ -665,6 +676,9 @@
                 }
             }
             document.body.dataset.catalogReady = 'true';
+            menuStatus.hidden = true;
+            menuHost?.setAttribute('aria-busy', 'false');
+            if (elements.infoAddButton) elements.infoAddButton.disabled = false;
             const { data, error: sessionError } = await api.supabase.auth.getUser();
             if (sessionError && sessionError.name !== 'AuthSessionMissingError') throw new Error(api.authErrorMessage(sessionError, 'verificar la sesión después de abrir la página'));
             const area = document.getElementById('user-area');
@@ -683,9 +697,15 @@
                 else elements.loginButton.replaceWith(logout);
             }
         }).catch(error => {
+            if (document.body.dataset.catalogReady !== 'true') {
+                menuStatus.textContent = error.message.includes('tardando') ? error.message : 'No pudimos cargar el menú. Comprueba tu conexión y recarga la página.';
+                menuStatus.dataset.state = 'error'; menuStatus.setAttribute('role', 'alert');
+                menuHost?.setAttribute('aria-busy', 'false');
+            }
+            const failureMessage = document.body.dataset.catalogReady === 'true' ? error.message : menuStatus.textContent;
             const grid = document.getElementById('menu-grid');
-            if (grid && !productCards.length) { const message = document.createElement('p'); message.textContent = error.message; grid.replaceChildren(message); }
-            showNotification(error.message, true);
+            if (grid && !productCards.length) { const message = document.createElement('p'); message.textContent = failureMessage; grid.replaceChildren(message); }
+            showNotification(failureMessage, true);
         });
     }
 
