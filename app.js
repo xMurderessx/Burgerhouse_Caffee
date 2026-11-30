@@ -2,7 +2,7 @@
     'use strict';
     const appRoot = new URL('.', document.currentScript.src);
     const loadApi = () => import(new URL('assets/generated/supabase-client.js', appRoot).href)
-        .catch(() => { throw new Error('La conexión no está configurada. Completa .env.local y ejecuta npm.cmd run build:supabase.'); });
+        .catch(() => { throw new Error('No se pudo cargar la conexión de pedidos. Recarga la página o inténtalo más tarde.'); });
 
     function initializeApp() {
         document.querySelector('.nav')?.setAttribute('id','main-nav');
@@ -286,6 +286,7 @@
             if (!Number.isInteger(index) || !cart[index]) return;
 
             if (action === 'increase') {
+                if (cart[index].quantity >= 100) return showNotification('El máximo es 100 unidades por producto.', true);
                 cart[index].quantity += 1;
             } else if (action === 'decrease') {
                 if (cart[index].quantity > 1) {
@@ -417,7 +418,9 @@
                     const api = await loadApi();
                     const saved = await api.crearPedido(cart, (document.getElementById('address') || document.getElementById('user-address')).value,
                         elements.checkoutForm.querySelector('[name="deliveryMethod"]:checked')?.value || 'delivery',
-                        document.getElementById('payment-method')?.value || 'cash');
+                        document.getElementById('payment-method')?.value || 'cash',
+                        document.getElementById('user-name')?.value || document.getElementById('full-name')?.value,
+                        document.getElementById('user-phone')?.value || document.getElementById('phone')?.value);
                     cart = [];
                     renderCart();
                     closeDialog(elements.checkoutModal);
@@ -556,6 +559,17 @@
             renderCart();
             const grid = document.getElementById('menu-grid');
             if (grid && productCards.length === 0) {
+                // Reutilizar las imágenes y descripciones existentes de la portada.
+                const metadata = new Map();
+                try {
+                    const response = await fetch(new URL('index.html', appRoot));
+                    if (response.ok) {
+                        const home = new DOMParser().parseFromString(await response.text(), 'text/html');
+                        home.querySelectorAll('.product-card').forEach(card => metadata.set(card.querySelector('h3')?.textContent.trim(), {
+                            image: card.querySelector('img')?.getAttribute('src'), description: card.dataset.desc
+                        }));
+                    }
+                } catch { /* El catálogo remoto sigue disponible. */ }
                 const path = decodeURIComponent(window.location.pathname);
                 const extras = ['Doble Queso', 'Tocino Adicional', 'Carne Extra', 'Bacon', 'Aguacate'];
                 const visible = products.filter(product => {
@@ -574,10 +588,15 @@
                     const card = document.createElement('article');
                     card.className = 'product-card';
                     const title = document.createElement('h3'); title.textContent = product.nombre;
+                    const details = metadata.get(product.nombre);
+                    const image = document.createElement('img'); image.alt = product.nombre;
+                    image.src = details?.image ? new URL(details.image, appRoot).href : new URL('assets/product-placeholder.svg', appRoot).href;
+                    image.onerror = () => { image.onerror = null; image.src = new URL('assets/product-placeholder.svg', appRoot).href; };
+                    const description = document.createElement('p'); description.textContent = details?.description || '';
                     const price = document.createElement('p'); price.className = 'price'; price.textContent = formatPrice(Number(product.precio_catalogo));
                     const add = document.createElement('button'); add.className = 'btn btn--primary'; add.textContent = 'Añadir al pedido';
                     add.onclick = () => { addToCart(product.nombre, Number(product.precio_catalogo), 1); showNotification('Producto añadido al carrito.', false); };
-                    card.append(title, price, add); grid.append(card);
+                    card.append(image, title, description, price, add); grid.append(card);
                 }
             }
             const detailAdd = document.getElementById('product-detail-add-to-cart');

@@ -2,6 +2,7 @@
   "name": "burgerhaus-cafe",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Sitio web Burgerhaus & Café",
   "scripts": {
     "test:pages": "node scripts/test-pages.mjs",

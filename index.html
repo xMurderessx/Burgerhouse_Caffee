@@ -228,8 +228,8 @@
         <button id="close-checkout" class="modal__close" type="button">×</button>
         <h2 class="modal__title">Finalizar Compra</h2>
         <form id="checkout-form">
-            <div class="form__group"><label>Nombre Completo *</label><input type="text" id="user-name" required autocomplete="name"></div>
-            <div class="form__group"><label>Teléfono *</label><input type="tel" id="user-phone" required autocomplete="tel"></div>
+            <div class="form__group"><label>Nombre Completo *</label><input type="text" id="user-name" required minlength="2" maxlength="120" autocomplete="name"></div>
+            <div class="form__group"><label>Teléfono *</label><input type="tel" id="user-phone" required maxlength="25" autocomplete="tel"></div>
             <div class="form__group"><label>Dirección de Envío *</label><input type="text" id="user-address" required autocomplete="street-address"></div>
             <fieldset><legend>Entrega</legend><label><input type="radio" name="deliveryMethod" value="delivery" checked> Delivery</label> <label><input type="radio" name="deliveryMethod" value="pickup"> Retiro en local</label></fieldset><button type="submit" class="btn btn--primary btn--full">Confirmar Pedido</button>
         </form>
