@@ -49,4 +49,17 @@ Variables del repositorio (Settings → Secrets and variables → Actions → Va
 
 La migración `20261130000100_contacto_pedido.sql`, ya aplicada en este proyecto, agrega contacto por pedido y la RPC transaccional `crear_pedido_contacto`. Mantiene RLS y la consulta de precios en servidor. Por compatibilidad con el esquema existente, `pedido.total` representa productos; `costo_envio` se suma al presentar el importe final.
 
-Informe y evidencia: [verificación de producción del 30 de noviembre](INFORME_FUNCIONAMIENTO_20261130.md).
+Las migraciones `20261130000200_pedidos_contacto_personalizacion.sql` y `20261130000300_catalogo_recuperado.sql` cierran la RPC antigua, añaden contacto obligatorio y variantes personalizadas, limitan cantidades acumuladas y recuperan cuatro bebidas y tres acompañamientos del primer commit, con sus precios originales. El catálogo activo contiene 21 registros: 16 productos y cinco extras.
+
+La imagen local de The Haus Double se recuperó de la URL que ya figuraba en su detalle. `scripts/prepare-catalog.mjs` deriva los metadatos existentes para el build; la tienda obtiene nombres, precios, descripciones, imágenes, categorías y disponibilidad de Supabase. Las semillas completas se regeneran con `node .docs/supabase-integration/generar-catalogo.mjs` después de preparar los metadatos.
+
+Pruebas A–F, con escrituras y limpieza de fixtures QA:
+
+```powershell
+$env:TEST_BASE_URL='https://xmurderessx.github.io/Burgerhouse_Caffee/'
+npm.cmd run test:complete -- --confirm-target bioaxsjlbfhsgpwtuoqb
+```
+
+La sesión CLI de Supabase necesita permisos administrativos exclusivamente para identificar y limpiar usuarios/pedidos de prueba; esa credencial nunca se compila ni publica. Para desarrollo se puede usar `PORT` si 3000 está ocupado.
+
+Informe y evidencia actualizados: [correcciones y comprobaciones finales](INFORME_CORRECCIONES_20261130.md).

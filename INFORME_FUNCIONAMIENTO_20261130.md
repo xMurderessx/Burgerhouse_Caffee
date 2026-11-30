@@ -1,5 +1,7 @@
 # Burgerhaus & Café: verificación de producción
 
+> Informe de la primera reparación. La revisión y corrección posterior se documenta en [INFORME_CORRECCIONES_20261130.md](INFORME_CORRECCIONES_20261130.md); incluye validación completa, personalizaciones y siete productos recuperados del historial.
+
 Fecha: 30 de noviembre de 2026, America/La_Paz.
 
 Sitio verificado: https://xmurderessx.github.io/Burgerhouse_Caffee/

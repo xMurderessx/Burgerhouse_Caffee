@@ -1,4 +1,5 @@
 {
+  "base": "https://xmurderessx.github.io/Burgerhouse_Caffee/",
   "results": [
     {
       "path": "index.html",
@@ -245,6 +246,5 @@
     }
   ],
   "passed": 27,
-  "failed": 0,
-  "base": "https://xmurderessx.github.io/Burgerhouse_Caffee/"
+  "failed": 0
 }
