@@ -33,7 +33,7 @@
 
 .auth__tab-btn.active {
     border-color: var(--primary-color);
-    color: var(--primary-color);
+    color: var(--accent-text);
 }
 
 .auth__form { display: none; }
