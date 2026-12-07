@@ -10,6 +10,7 @@ try {
   await context.route('**/auth/v1/signup*',async route=>{count++;await new Promise(resolve=>setTimeout(resolve,250));await route.fulfill({status:429,contentType:'application/json',body:JSON.stringify({code:'over_email_send_rate_limit',error_code:'over_email_send_rate_limit',msg:'email rate limit exceeded'})});});
   await page.goto('http://127.0.0.1:3000/Usuario/login.html');await page.click('[data-tab="register"]');
   await page.fill('#register-name','QA local');await page.fill('#register-email','qa-local@example.com');await page.fill('#register-password','Solo-Prueba-123!');
+  await page.fill('#register-phone','70000000');await page.fill('#register-confirm','Solo-Prueba-123!');
   await page.evaluate(()=>{const form=document.getElementById('register-form');form.requestSubmit();form.requestSubmit();});
   await page.waitForFunction(()=>document.getElementById('auth-feedback').textContent.includes('over_email_send_rate_limit'));
   assert.equal(count,1);results.push('Doble submit produce una sola petición; HTTP 429 y cuota diferenciados');
@@ -21,5 +22,5 @@ try {
   results.push('Fallo de transporte controlado muestra método, endpoint y error original sin atribuir causa no observada');
   await context.close();
 } finally {await browser.close();}
-await writeFile('.docs/supabase-integration/AUTH_UI_20261123.json',JSON.stringify({time:new Date().toISOString(),type:'Respuestas controladas, sin registro remoto',results},null,2));
+await writeFile('.npm-cache/final-dark-audit/AUTH_UI_20261207.json',JSON.stringify({time:new Date().toISOString(),type:'Respuestas controladas, sin registro remoto',results},null,2));
 console.log(JSON.stringify({passed:results.length,results}));

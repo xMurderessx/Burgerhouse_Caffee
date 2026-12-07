@@ -116,6 +116,7 @@
             if (!container) return;
 
             const notification = document.createElement('div');
+            notification.setAttribute('role', isError ? 'alert' : 'status');
             notification.className = isError ? 'notification error' : 'notification';
             notification.textContent = String(message || '');
             container.appendChild(notification);
@@ -311,7 +312,7 @@
 
         if (elements.themeToggleButton) {
             elements.themeToggleButton.addEventListener('click', function () {
-                document.body.classList.toggle('dark-mode');
+                window.burgerhausTheme.toggle();
                 const icon = elements.themeToggleButton.querySelector('i');
                 if (!icon) return;
 
@@ -552,8 +553,7 @@
 
         renderCart();
         elements.hamburgerButton?.addEventListener('click',()=>elements.hamburgerButton.setAttribute('aria-expanded',elements.mainNav.classList.contains('active')));
-        elements.themeToggleButton?.addEventListener('click',()=>localStorage.setItem('burgerhausTheme',document.body.classList.contains('dark-mode')?'dark':'light'));
-        if(localStorage.getItem('burgerhausTheme')==='dark')document.body.classList.add('dark-mode');
+        window.burgerhausTheme.apply(document.documentElement.dataset.theme || 'dark');
         document.getElementById('cart-tax')?.closest('.summary__row')?.remove();
         elements.checkoutForm?.querySelectorAll('[name="deliveryMethod"]').forEach(input => input.addEventListener('change', renderCart));
         const menuHost = document.getElementById('menu-grid') || document.querySelector('.product-detail__container');
@@ -704,8 +704,11 @@
                     sessionStorage.removeItem('burgerhausPendingRequest');
                     window.location.replace(new URL('Usuario/login.html', appRoot).href);
                 };
-                if (area) area.replaceChildren(logout);
-                else elements.loginButton.replaceWith(logout);
+                const profile = document.createElement('a');
+                profile.className = 'btn btn--secondary'; profile.textContent = 'Mi perfil';
+                profile.href = new URL('Usuario/login.html?perfil=1', appRoot).href;
+                if (area) area.replaceChildren(profile, logout);
+                else { const account=document.createElement('div'); account.append(profile,logout); elements.loginButton.replaceWith(account); }
             }
         }).catch(error => {
             if (document.body.dataset.catalogReady !== 'true') {

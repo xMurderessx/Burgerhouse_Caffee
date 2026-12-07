@@ -1,0 +1,21 @@
+// Production identity is deliberately retained; credentials and captures stay ignored.
+import {chromium} from 'playwright-core';import {randomBytes}from'node:crypto';import{mkdir,writeFile,readFile}from'node:fs/promises';import assert from'node:assert/strict';
+const base=process.env.TEST_BASE_URL||'http://127.0.0.1:3000/';const dir='.npm-cache/final-dark-audit/account';await mkdir(dir,{recursive:true});
+if(process.env.QA_ACCOUNT_AUTHORIZED!=='yes')throw new Error('La cuenta QA requiere autorización explícita.');
+let credentials;try{credentials=JSON.parse(await readFile(dir+'/credentials-private.json','utf8'));}catch{credentials={email:'qa-burgerhaus-auditoria-20261207@example.com',password:randomBytes(24).toString('base64url')+'aA9!'};await writeFile(dir+'/credentials-private.json',JSON.stringify(credentials));}
+const b=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});const results=[];const check=(name,v)=>{assert.ok(v,name);results.push(name);console.log('OK',name);};
+try{
+ let c=await b.newContext();let p=await c.newPage();await p.goto(new URL('Usuario/login.html',base).href,{waitUntil:'domcontentloaded'});
+ await p.locator('[data-tab="register"]').click();await p.fill('#register-name','PRUEBA ACADÉMICA — NO PREPARAR');await p.fill('#register-phone','70000000');await p.fill('#register-email',credentials.email);await p.fill('#register-password',credentials.password);await p.fill('#register-confirm','diferente123!');await p.locator('#register-form [type=submit]').click();await p.getByText('Las contraseñas no coinciden.',{exact:true}).waitFor();check('Confirmación de contraseña obligatoria',true);
+ await p.fill('#register-confirm',credentials.password);await p.screenshot({path:dir+'/01-registro.png',fullPage:true,mask:[p.locator('input[type=password]')]});
+ await p.locator('#register-form [type=submit]').click();await p.waitForURL(/perfil=1/);await p.locator('#profile-panel').waitFor();
+ check('Registro directo devuelve sesión sin confirmar correo',await p.locator('#profile-panel').isVisible());
+ const data=await p.evaluate(async()=>{const api=await import('../assets/generated/supabase-client.js');const u=await api.supabase.auth.getUser();const profile=await api.supabase.from('cliente').select('nombre,telefono').eq('id_cliente',u.data.user.id).single();return {id:u.data.user.id,anonymous:u.data.user.is_anonymous,profile:profile.data};});credentials.id=data.id;await writeFile(dir+'/credentials-private.json',JSON.stringify(credentials));check('Perfil vinculado con contacto',!data.anonymous&&data.profile.telefono==='70000000');
+ await p.fill('#profile-name','PRUEBA ACADÉMICA — NO PREPARAR');await p.locator('#profile-form [type=submit]').click();await p.getByText('Perfil guardado correctamente.',{exact:true}).waitFor();await p.reload({waitUntil:'domcontentloaded'});await p.locator('#profile-panel').waitFor();check('Perfil actualizado persiste',await p.inputValue('#profile-phone')==='70000000');
+ await p.screenshot({path:dir+'/02-perfil.png',fullPage:true});
+ const duplicate=await p.evaluate(async({email,password})=>{const api=await import('../assets/generated/supabase-client.js');const r=await api.supabase.auth.signUp({email,password,options:{data:{nombre:'PRUEBA ACADÉMICA',telefono:'70000000'}}});return !!r.error;},credentials);check('Cuenta duplicada rechazada por Auth',duplicate);
+ const storage=await c.storageState();await c.close();c=await b.newContext({storageState:storage});p=await c.newPage();await p.goto(new URL('Usuario/login.html',base).href,{waitUntil:'domcontentloaded'});await p.locator('#profile-panel').waitFor();check('Sesión persiste tras cerrar y reabrir contexto',true);
+ await p.click('#profile-logout');await p.locator('#login-form.active').waitFor();check('Cerrar sesión vuelve al formulario',true);
+ await p.fill('#login-email',credentials.email);await p.fill('#login-password',credentials.password);await p.locator('#login-form [type=submit]').click();await p.waitForURL(/perfil=1/);await p.locator('#profile-panel').waitFor();check('Inicio con correo y contraseña sin OTP',true);
+ await writeFile(dir+'/storage-private.json',JSON.stringify(await c.storageState()));
+}finally{await b.close();await writeFile(dir+'/results.json',JSON.stringify({time:new Date().toISOString(),base,results},null,2));}

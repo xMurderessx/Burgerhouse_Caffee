@@ -2,7 +2,7 @@
 import {execFileSync} from 'node:child_process';
 import {mkdir,writeFile,readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-const folder='.npm-cache/audit-official-20261207';await mkdir(folder,{recursive:true});
+const folder=process.env.PRIVATE_AUDIT_DIR || '.npm-cache/audit-official-20261207';await mkdir(folder,{recursive:true});
 const phase=process.argv[2]||'before';
 const sql=`select jsonb_build_object(
  'tables',jsonb_build_object('producto',(select coalesce(jsonb_agg(t),'[]') from public.producto t),'cliente',(select coalesce(jsonb_agg(t),'[]') from public.cliente t),'pedido',(select coalesce(jsonb_agg(t),'[]') from public.pedido t),'detalle_pedido',(select coalesce(jsonb_agg(t),'[]') from public.detalle_pedido t),'personal',(select coalesce(jsonb_agg(t),'[]') from public.personal t)),

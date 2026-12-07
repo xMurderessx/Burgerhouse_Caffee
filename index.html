@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <script src="theme.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Burgerhaus & Café</title>
@@ -172,8 +173,8 @@
             <div class="footer__section" id="redes-sociales">
                 <h4>Síguenos</h4>
                 <div class="footer__social">
-                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f fa-lg"></i></a>
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a aria-label="Facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f fa-lg"></i></a>
+                    <a aria-label="Instagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram fa-lg"></i></a>
                 </div>
             </div>
         </div>
@@ -230,9 +231,9 @@
         <button id="close-checkout" class="modal__close" type="button">×</button>
         <h2 class="modal__title">Finalizar Compra</h2>
         <form id="checkout-form">
-            <div class="form__group"><label>Nombre Completo *</label><input type="text" id="user-name" required minlength="2" maxlength="120" autocomplete="name"></div>
-            <div class="form__group"><label>Teléfono *</label><input type="tel" id="user-phone" required maxlength="25" autocomplete="tel"></div>
-            <div class="form__group"><label>Dirección de Envío *</label><input type="text" id="user-address" required autocomplete="street-address"></div>
+            <div class="form__group"><label for="user-name">Nombre Completo *</label><input type="text" id="user-name" required minlength="2" maxlength="120" autocomplete="name"></div>
+            <div class="form__group"><label for="user-phone">Teléfono *</label><input type="tel" id="user-phone" required maxlength="25" autocomplete="tel"></div>
+            <div class="form__group"><label for="user-address">Dirección de Envío *</label><input type="text" id="user-address" required autocomplete="street-address"></div>
             <fieldset><legend>Entrega</legend><label><input type="radio" name="deliveryMethod" value="delivery" checked> Delivery</label> <label><input type="radio" name="deliveryMethod" value="pickup"> Retiro en local</label></fieldset><button type="submit" class="btn btn--primary btn--full">Confirmar Pedido</button>
         </form>
     </dialog>

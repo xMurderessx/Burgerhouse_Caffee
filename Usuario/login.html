@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <script src="../theme.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar Sesión - Burgerhaus & Café</title>
@@ -16,6 +17,7 @@
     <link rel="stylesheet" href="login.css">
     <script src="../app.js" defer></script>
     <script src="login.js" defer></script>
+    <script src="perfil.js" defer></script>
 </head>
 <body>
 
@@ -65,7 +67,11 @@
                 <form id="register-form" class="auth__form">
                     <div class="form__group">
                         <label for="register-name">Nombre Completo</label>
-                        <input type="text" id="register-name" required>
+                        <input type="text" id="register-name" required minlength="2" maxlength="120" autocomplete="name">
+                    </div>
+                    <div class="form__group">
+                        <label for="register-phone">Número de celular</label>
+                        <input type="tel" id="register-phone" required pattern="[+0-9 ()\-]{7,25}" maxlength="25" autocomplete="tel">
                     </div>
                     <div class="form__group">
                         <label for="register-email"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Correo Electrónico</label>
@@ -73,11 +79,27 @@
                     </div>
                     <div class="form__group">
                         <label for="register-password"><i class="fa-solid fa-lock" aria-hidden="true"></i> Contraseña</label>
-                        <input type="password" id="register-password" required>
+                        <input type="password" id="register-password" required minlength="8" maxlength="128" autocomplete="new-password">
+                    </div>
+                    <div class="form__group">
+                        <label for="register-confirm">Confirmar contraseña</label>
+                        <input type="password" id="register-confirm" required minlength="8" autocomplete="new-password">
                     </div>
                     <button type="submit" class="btn btn--primary btn--full">Registrarse</button>
                 </form>
-                <p class="form__feedback" id="auth-feedback"></p>
+                <section id="profile-panel" hidden aria-labelledby="profile-title">
+                    <h1 id="profile-title">Mi perfil</h1>
+                    <p id="profile-email"></p>
+                    <p class="profile-note">El correo de registro no se verifica y no demuestra la identidad de su propietario.</p>
+                    <form id="profile-form">
+                        <div class="form__group"><label for="profile-name">Nombre completo</label><input id="profile-name" required minlength="2" maxlength="120" autocomplete="name"></div>
+                        <div class="form__group"><label for="profile-phone">Celular</label><input id="profile-phone" type="tel" required maxlength="25" autocomplete="tel"></div>
+                        <button class="btn btn--primary" type="submit">Guardar perfil</button>
+                    </form>
+                    <a class="btn btn--secondary" href="../Rastreo de pedido/rastreo.html">Mi historial de pedidos</a>
+                    <button class="btn btn--secondary" id="profile-logout" type="button">Cerrar sesión</button>
+                </section>
+                <p class="form__feedback" id="auth-feedback" aria-live="polite"></p>
             </div>
         </section>
     </main>

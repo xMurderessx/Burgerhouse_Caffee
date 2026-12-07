@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('login-form').append(recover);
     const reset=document.createElement('form');reset.hidden=true;reset.innerHTML='<h2>Nueva contraseña</h2><label>Nueva contraseña<input id="new-password" type="password" minlength="8" required autocomplete="new-password"></label><label>Confirmar contraseña<input id="confirm-password" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn btn--primary" type="submit">Guardar contraseña</button>';
     feedback.before(reset);
-    reset.querySelector('button').disabled = true;
+    reset.querySelector('[type=submit]').disabled = true;
     const client=import(new URL('assets/generated/supabase-client.js',authRoot).href);
     client.then(({supabase,authErrorMessage,authDiagnostics,authCallback})=>{
       describeError = authErrorMessage;
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const showReset=()=>{reset.hidden=false;document.querySelectorAll('.auth__form,.auth__tabs').forEach(el=>el.hidden=true);};
       const rejectRecovery = message => {
         recoveryRejected=true; recoveryUserId=null; recoverySession=null;
-        reset.querySelector('button').disabled=true;
+        reset.querySelector('[type=submit]').disabled=true;
         try { sessionStorage.removeItem(recoveryKey); } catch { /* sin almacenamiento */ }
         feedback.textContent=`Confirmación o recuperación rechazada por Supabase: ${message}`;
       };
@@ -51,14 +51,14 @@ document.addEventListener('DOMContentLoaded', () => {
         recoveryUserId = session.user.id;
         recoverySession = { userId: recoveryUserId, expiresAt: session.expires_at * 1000 };
         try { sessionStorage.setItem(recoveryKey, JSON.stringify(recoverySession)); } catch { /* solo memoria */ }
-        showReset(); reset.querySelector('button').disabled = false;
+        showReset(); reset.querySelector('[type=submit]').disabled = false;
         feedback.textContent = 'Enlace de recuperación validado. Introduce tu nueva contraseña.';
       };
       // Callback síncrono: no hacer llamadas Auth dentro de su bloqueo interno.
       supabase.auth.onAuthStateChange((event,session)=>{
         if(event==='PASSWORD_RECOVERY') { recoveryRejected=false; authorizeRecovery(session); }
         if(event==='SIGNED_OUT') {
-          recoveryUserId=null; recoverySession=null; reset.querySelector('button').disabled=true;
+          recoveryUserId=null; recoverySession=null; reset.querySelector('[type=submit]').disabled=true;
           try { sessionStorage.removeItem(recoveryKey); } catch { /* sin almacenamiento */ }
         }
       });
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if(!recoveryUserId || !recoverySession || recoverySession.expiresAt<=Date.now()){feedback.textContent='Abre un enlace de recuperación válido y vigente.';return;}
       const password=document.getElementById('new-password').value;
       if(password!==document.getElementById('confirm-password').value){feedback.textContent='Las contraseñas no coinciden.';return;}
-      const submit=reset.querySelector('button');if(busy||submit.disabled)return;submit.disabled=true;busy=true;
+      const submit=reset.querySelector('[type=submit]');if(busy||submit.disabled)return;submit.disabled=true;busy=true;
       let passwordSaved=false;
       try{const {supabase}=await client;const identity=await supabase.auth.getUser();if(identity.error)throw identity.error;if(identity.data.user?.id!==recoveryUserId)throw new Error('La sesión cambió. Abre nuevamente tu enlace de recuperación.');const {error}=await supabase.auth.updateUser({password});if(error)throw error;passwordSaved=true;recoveryUserId=null;recoverySession=null;try{sessionStorage.removeItem(recoveryKey);}catch{}const signedOut=await supabase.auth.signOut({scope:'local'});if(signedOut.error)throw signedOut.error;location.replace(new URL('Usuario/login.html',authRoot).href);}catch(error){handleError(error,passwordSaved?'cerrar la sesión tras guardar la contraseña':'guardar la nueva contraseña');if(passwordSaved)feedback.textContent='La contraseña se guardó. '+feedback.textContent;submit.disabled=passwordSaved;}finally{busy=false;}
     };
@@ -120,10 +120,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     .catch(() => { throw new Error('Supabase no está configurado. Ejecuta build:supabase con las variables reales.'); });
                 const email = document.getElementById(mode + '-email').value.trim();
                 const password = document.getElementById(mode + '-password').value;
-                if (mode === 'register' && password.length < 8) throw new Error('Usa una contraseña de al menos 8 caracteres.');
+                if (mode === 'register') {
+                  if(document.getElementById('register-name').value.trim().length<2) throw new Error('Introduce tu nombre completo.');
+                  if(password.length < 8) throw new Error('Usa una contraseña de al menos 8 caracteres.');
+                  if(password!==document.getElementById('register-confirm').value) throw new Error('Las contraseñas no coinciden.');
+                  if(document.getElementById('register-phone').value.replace(/\D/g,'').length<7) throw new Error('Introduce un celular válido de al menos 7 dígitos.');
+                }
                 const result = mode === 'login'
                     ? await supabase.auth.signInWithPassword({ email, password })
-                    : await supabase.auth.signUp({ email, password, options: { data: { nombre: document.getElementById('register-name').value.trim() } } });
+                    : await supabase.auth.signUp({ email, password, options: { data: { nombre: document.getElementById('register-name').value.trim(), telefono:document.getElementById('register-phone').value.trim() } } });
                 if (result.error) throw result.error;
                 localStorage.removeItem('burgerhausUser');
                 if (!result.data.session) {
@@ -132,7 +137,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 try { await verificarCliente(); }
                 catch (error) { throw new Error(`La sesión se inició, pero no se pudo verificar el registro cliente: ${error.message}`); }
-                window.location.replace(new URL('index.html', authRoot).href);
+                password && form.querySelectorAll('input[type="password"]').forEach(input=>input.value='');
+                window.location.replace(new URL('Usuario/login.html?perfil=1', authRoot).href);
             } catch (error) {
                 if (mode === 'register' && error.status === 429) { try { sessionStorage.setItem(signupCooldownKey,String(Date.now()+retryDelay()*1000)); } catch { /* sin almacenamiento */ } }
                 handleError(error);

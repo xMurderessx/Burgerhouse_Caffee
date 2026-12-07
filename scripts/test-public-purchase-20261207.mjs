@@ -13,6 +13,13 @@ try {
  page=await context.newPage();
  const go=async path=>{await page.goto(new URL(path,base).href,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.body.dataset.catalogReady==='true');};
  const cart=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('burgerhausCart')||'[]'));
+ if(process.env.QA_REGISTERED_ACCOUNT==='yes'){
+   const credentials=JSON.parse(await (await import('node:fs/promises')).readFile('.npm-cache/final-dark-audit/account/credentials-private.json','utf8'));
+   await page.goto(new URL('Usuario/login.html',base).href,{waitUntil:'domcontentloaded'});
+   await page.fill('#login-email',credentials.email);await page.fill('#login-password',credentials.password);
+   await page.locator('#login-form [type="submit"]').click();await page.waitForURL(/perfil=1/);await page.locator('#profile-panel').waitFor();
+   check('Cuenta registrada inicia sesión en la web pública',true);
+ }
  await go('index.html');
  check('Versión publicada incluye Reintentar',await page.getByRole('button',{name:'Reintentar',exact:true,includeHidden:true}).count()===1);
  check('Catálogo real y controles habilitados',await page.locator('.btn-add:enabled').count()===16);
@@ -62,6 +69,7 @@ try {
  const response=await recordPage.goto(`${process.env.SUPABASE_URL}/rest/v1/pedido?id_pedido=eq.${id}&select=id_pedido,codigo,fecha_hora,total,costo_envio,estado,detalle_pedido(producto_id,cantidad,precio_aplicado,personalizaciones)`);
  check('Registro REST real coincide',response.ok()&&(await response.json())[0].id_pedido===id);
  await recordPage.screenshot({path:folder+'/05-registro-supabase-rest.png',fullPage:true});await recordContext.close();
+ if(process.env.QA_REGISTERED_ACCOUNT==='yes')await writeFile(folder+'/session-private.json',JSON.stringify(await context.storageState()));
  const stranger=await browser.newContext();const other=await stranger.newPage();await other.goto(base,{waitUntil:'domcontentloaded'});
  const isolated=await other.evaluate(async({apiUrl,id})=>{const api=await import(apiUrl);await api.asegurarClienteCompra();const r=await api.supabase.from('pedido').select('id_pedido').eq('id_pedido',id);const cancel=await api.supabase.rpc('cancelar_pedido',{p_pedido:id});return r.data?.length===0&&!!cancel.error;},{apiUrl,id});
  check('Otro invitado no lee ni cancela pedido',isolated);await stranger.close();

@@ -20,8 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
 		form.addEventListener('submit', (event) => {
 			event.preventDefault();
 			feedback.textContent = 'No se ha enviado: falta configurar el canal de soporte del negocio. Puedes conservar el texto para enviarlo por el canal oficial.';
-			form.reset();
-			fileName.textContent = '';
 		});
 	}
 });
