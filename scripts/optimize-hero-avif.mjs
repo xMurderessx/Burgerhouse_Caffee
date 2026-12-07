@@ -1,0 +1,6 @@
+import{readFile,writeFile}from'node:fs/promises';import sharp from'sharp';import{createHash}from'node:crypto';
+if((await readFile('index.html','utf8')).includes('class="hero__picture"'))throw new Error('La portada ya incluye AVIF; no duplicar el picture.');
+const id='photo-1568901346375-23c9450c58cd';const source=await readFile(`.npm-cache/performance-20261207/original-images/${id}.jpeg`);const variants=[];
+for(const width of[640,960,1600]){const {data,info}=await sharp(source).rotate().resize({width,withoutEnlargement:true}).avif({quality:70,effort:5}).toBuffer({resolveWithObject:true});const src=`assets/images/optimized/${id}-${info.width}-${createHash('sha256').update(data).digest('hex').slice(0,10)}.avif`;await writeFile(src,data);variants.push({src,width:info.width,height:info.height,bytes:data.length});}
+let html=await readFile('index.html','utf8');html=html.replace(/(<img class="hero__image"[^>]+>)/,`<picture class="hero__picture"><source type="image/avif" srcset="${variants.map(v=>v.src+' '+v.width+'w').join(', ')}" sizes="100vw">$1</picture>`);await writeFile('index.html',html);
+await writeFile('.npm-cache/performance-20261207/hero-avif.json',JSON.stringify(variants,null,2));console.log(variants);

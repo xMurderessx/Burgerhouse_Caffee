@@ -5,9 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Burgerhaus & Café</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <meta name="description" content="Hamburguesas artesanales, combos, bebidas y acompañamientos en Burgerhaus &amp; Café. Explora nuestro menú y realiza tu pedido.">
+    <link rel="stylesheet" href="assets/fonts/site-fonts.css">
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-latin-700-normal.woff2" crossorigin>
 </head>
 <body>
 
@@ -46,7 +50,9 @@
     </header>
 
     <!-- HERO SECTION -->
+    <main id="main-content">
     <section class="hero">
+        <picture class="hero__picture"><source type="image/avif" srcset="assets/images/optimized/photo-1568901346375-23c9450c58cd-640-41539664c8.avif 640w, assets/images/optimized/photo-1568901346375-23c9450c58cd-960-08c6744e34.avif 960w, assets/images/optimized/photo-1568901346375-23c9450c58cd-1600-8950192726.avif 1600w" sizes="100vw"><img class="hero__image" src="assets/images/optimized/photo-1568901346375-23c9450c58cd-960-f2230b528b.webp" srcset="assets/images/optimized/photo-1568901346375-23c9450c58cd-320-06656136ab.webp 320w, assets/images/optimized/photo-1568901346375-23c9450c58cd-640-dbc18dbb9c.webp 640w, assets/images/optimized/photo-1568901346375-23c9450c58cd-960-f2230b528b.webp 960w, assets/images/optimized/photo-1568901346375-23c9450c58cd-1600-0687942c87.webp 1600w" sizes="100vw" width="960" height="798" fetchpriority="high" loading="eager" decoding="async" alt=""></picture>
         <div class="hero__overlay"></div>
         <div class="container hero__container">
             <h1 class="hero__title">El Arte de la Hamburguesa Artesanal</h1>
@@ -74,7 +80,7 @@
             <div class="menu__grid" id="menu-grid">
                 <!-- PRODUCTO 1 -->
                 <div class="product-card" data-category="hamburguesa" data-price="45.00" data-desc="Doble carne de res artesanal, doble queso cheddar fundido, lechuga fresca, tomate y nuestra salsa secreta.">
-                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Doble Cheese Burger">
+                    <img src="assets/images/optimized/photo-1568901346375-23c9450c58cd-640-dbc18dbb9c.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/product-placeholder.svg'" alt="Doble Cheese Burger" width="640" height="532" srcset="assets/images/optimized/photo-1568901346375-23c9450c58cd-320-06656136ab.webp 320w, assets/images/optimized/photo-1568901346375-23c9450c58cd-640-dbc18dbb9c.webp 640w, assets/images/optimized/photo-1568901346375-23c9450c58cd-960-f2230b528b.webp 960w, assets/images/optimized/photo-1568901346375-23c9450c58cd-1600-0687942c87.webp 1600w" sizes="(min-width:1000px) 340px, (min-width:650px) 40vw, 85vw" loading="lazy" decoding="async">
                     <h3>Doble Cheese Burger</h3>
                     <p class="price">Bs. 45.00</p>
                     <div class="card-actions">
@@ -84,7 +90,7 @@
                 </div>
                 <!-- PRODUCTO 2 -->
                 <div class="product-card" data-category="hamburguesa" data-price="35.00" data-desc="Carne de res 100% a la parrilla, queso americano, lechuga, tomate, cebolla morada y pepinillos.">
-                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Hamburguesa Clásica">
+                    <img src="assets/images/optimized/photo-1550547660-d9450f859349-640-16373cd557.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/product-placeholder.svg'" alt="Hamburguesa Clásica" width="640" height="800" srcset="assets/images/optimized/photo-1550547660-d9450f859349-320-bca1fca121.webp 320w, assets/images/optimized/photo-1550547660-d9450f859349-640-16373cd557.webp 640w, assets/images/optimized/photo-1550547660-d9450f859349-960-e9a66d117f.webp 960w" sizes="(min-width:1000px) 340px, (min-width:650px) 40vw, 85vw" loading="lazy" decoding="async">
                     <h3>Hamburguesa Clásica</h3>
                     <p class="price">Bs. 35.00</p>
                     <div class="card-actions">
@@ -94,7 +100,7 @@
                 </div>
                 <!-- PRODUCTO 3 -->
                 <div class="product-card" data-category="hamburguesa" data-price="48.00" data-desc="Carne de res, crujiente tocino ahumado, aros de cebolla empanizados, queso cheddar y abundante salsa BBQ.">
-                    <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Bacon BBQ Burger">
+                    <img src="assets/images/optimized/photo-1586190848861-99aa4a171e90-640-0c46ec7ce7.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/product-placeholder.svg'" alt="Bacon BBQ Burger" width="640" height="640" srcset="assets/images/optimized/photo-1586190848861-99aa4a171e90-320-50dabb1579.webp 320w, assets/images/optimized/photo-1586190848861-99aa4a171e90-640-0c46ec7ce7.webp 640w, assets/images/optimized/photo-1586190848861-99aa4a171e90-960-7abe9a3f7c.webp 960w" sizes="(min-width:1000px) 340px, (min-width:650px) 40vw, 85vw" loading="lazy" decoding="async">
                     <h3>Bacon BBQ Burger</h3>
                     <p class="price">Bs. 48.00</p>
                     <div class="card-actions">
@@ -104,7 +110,7 @@
                 </div>
                 <!-- PRODUCTO 4 -->
                 <div class="product-card" data-category="hamburguesa" data-price="38.00" data-desc="Medallón de garbanzos y lentejas, palta fresca, espinaca, tomate y mayonesa vegana en pan artesanal.">
-                    <img src="https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Veggie Burger">
+                    <img src="assets/images/optimized/photo-1525059696034-4967a8e1dca2-640-5a33187d31.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/product-placeholder.svg'" alt="Veggie Burger" width="640" height="959" srcset="assets/images/optimized/photo-1525059696034-4967a8e1dca2-320-bdcf3d2878.webp 320w, assets/images/optimized/photo-1525059696034-4967a8e1dca2-640-5a33187d31.webp 640w, assets/images/optimized/photo-1525059696034-4967a8e1dca2-960-7692dcbae6.webp 960w" sizes="(min-width:1000px) 340px, (min-width:650px) 40vw, 85vw" loading="lazy" decoding="async">
                     <h3>Veggie Burger</h3>
                     <p class="price">Bs. 38.00</p>
                     <div class="card-actions">
@@ -114,7 +120,7 @@
                 </div>
                 <!-- PRODUCTO 5 -->
                 <div class="product-card" data-category="hamburguesa" data-price="40.00" data-desc="Pechuga de pollo frita extracrujiente, ensalada de col, pepinillos dulces y mayonesa picante.">
-                    <img src="https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Chicken Crispy">
+                    <img src="assets/images/optimized/photo-1625813506062-0aeb1d7a094b-640-f0586921d8.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/product-placeholder.svg'" alt="Chicken Crispy" width="640" height="960" srcset="assets/images/optimized/photo-1625813506062-0aeb1d7a094b-320-66c4b8b5bf.webp 320w, assets/images/optimized/photo-1625813506062-0aeb1d7a094b-640-f0586921d8.webp 640w, assets/images/optimized/photo-1625813506062-0aeb1d7a094b-960-246cb7c724.webp 960w" sizes="(min-width:1000px) 340px, (min-width:650px) 40vw, 85vw" loading="lazy" decoding="async">
                     <h3>Chicken Crispy</h3>
                     <p class="price">Bs. 40.00</p>
                     <div class="card-actions">
@@ -124,7 +130,7 @@
                 </div>
                 <!-- PRODUCTO 6 -->
                 <div class="product-card" data-category="combo" data-price="62.00" data-desc="Incluye Bacon BBQ Burger + Papas Fritas medianas + Gaseosa helada de 500ml.">
-                    <img src="https://images.unsplash.com/photo-1551782450-17144efb9c50?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Combo Bacon BBQ">
+                    <img src="assets/images/optimized/photo-1551782450-17144efb9c50-640-27edf268d5.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/product-placeholder.svg'" alt="Combo Bacon BBQ" width="640" height="427" srcset="assets/images/optimized/photo-1551782450-17144efb9c50-320-17a2d8adf5.webp 320w, assets/images/optimized/photo-1551782450-17144efb9c50-640-27edf268d5.webp 640w, assets/images/optimized/photo-1551782450-17144efb9c50-960-24aa423d95.webp 960w" sizes="(min-width:1000px) 340px, (min-width:650px) 40vw, 85vw" loading="lazy" decoding="async">
                     <h3>Combo Bacon BBQ</h3>
                     <p class="price">Bs. 62.00</p>
                     <div class="card-actions">
@@ -134,7 +140,7 @@
                 </div>
                 <!-- PRODUCTO 7 -->
                 <div class="product-card" data-category="combo" data-price="58.00" data-desc="Incluye Doble Cheese Burger + Papas grandes con cheddar + Bebida a elección.">
-                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Combo Doble Cheese">
+                    <img src="assets/images/optimized/photo-1568901346375-23c9450c58cd-640-dbc18dbb9c.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/product-placeholder.svg'" alt="Combo Doble Cheese" width="640" height="532" srcset="assets/images/optimized/photo-1568901346375-23c9450c58cd-320-06656136ab.webp 320w, assets/images/optimized/photo-1568901346375-23c9450c58cd-640-dbc18dbb9c.webp 640w, assets/images/optimized/photo-1568901346375-23c9450c58cd-960-f2230b528b.webp 960w, assets/images/optimized/photo-1568901346375-23c9450c58cd-1600-0687942c87.webp 1600w" sizes="(min-width:1000px) 340px, (min-width:650px) 40vw, 85vw" loading="lazy" decoding="async">
                     <h3>Combo Doble Cheese</h3>
                     <p class="price">Bs. 58.00</p>
                     <div class="card-actions">
@@ -144,7 +150,7 @@
                 </div>
                 <!-- PRODUCTO 8 -->
                 <div class="product-card" data-category="hamburguesa" data-price="44.00" data-desc="Carne de res marinada, piña asada, queso mozzarella, lechuga y glaseado dulce teriyaki.">
-                    <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'" alt="Teriyaki Burger">
+                    <img src="assets/images/optimized/photo-1586190848861-99aa4a171e90-640-0c46ec7ce7.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/product-placeholder.svg'" alt="Teriyaki Burger" width="640" height="640" srcset="assets/images/optimized/photo-1586190848861-99aa4a171e90-320-50dabb1579.webp 320w, assets/images/optimized/photo-1586190848861-99aa4a171e90-640-0c46ec7ce7.webp 640w, assets/images/optimized/photo-1586190848861-99aa4a171e90-960-7abe9a3f7c.webp 960w" sizes="(min-width:1000px) 340px, (min-width:650px) 40vw, 85vw" loading="lazy" decoding="async">
                     <h3>Teriyaki Burger</h3>
                     <p class="price">Bs. 44.00</p>
                     <div class="card-actions">
@@ -157,6 +163,8 @@
     </section>
 
     <!-- FOOTER -->
+    </main>
+
     <footer class="footer">
         <div class="footer__container">
             <div class="footer__section">
@@ -268,6 +276,6 @@
         </form>
     </dialog>
 
-    <script src="app.js"></script>
+    <script src="app.js" defer></script>
 </body>
 </html>

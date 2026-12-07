@@ -10,7 +10,7 @@
   const feedback=document.getElementById('auth-feedback');
   if(new URLSearchParams(location.search).has('recovery')||location.hash.includes('type=recovery'))return;
   try{
-   const {supabase}=await import(new URL('assets/generated/supabase-client.js',root));
+   const {supabase}=await import(window.burgerhausApiUrl || new URL('assets/generated/supabase-client.js',root));
    const identity=await supabase.auth.getUser();if(identity.error&&identity.error.name!=='AuthSessionMissingError')throw identity.error;
    const user=identity.data.user;if(!user||user.is_anonymous)return;
    const profile=await supabase.from('cliente').select('nombre,telefono').eq('id_cliente',user.id).single();if(profile.error)throw profile.error;

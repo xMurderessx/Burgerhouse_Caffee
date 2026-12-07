@@ -1,7 +1,7 @@
 (function () {
     'use strict';
     const appRoot = new URL('.', document.currentScript.src);
-    const loadApi = () => import(new URL('assets/generated/supabase-client.js', appRoot).href)
+    const loadApi = () => import(window.burgerhausApiUrl || new URL('assets/generated/supabase-client.js', appRoot).href)
         .catch(() => { throw new Error('No se pudo cargar la conexión de pedidos. Recarga la página o inténtalo más tarde.'); });
 
     function initializeApp() {
@@ -218,6 +218,7 @@
             }, 0);
 
             if (elements.cartBadge) elements.cartBadge.textContent = String(totalItems);
+            elements.cartToggleButton?.setAttribute('aria-label', `Abrir carrito, ${totalItems} productos`);
 
             const subtotal = cart.reduce(function (total, item) {
                 const price = Number.isFinite(item.price) ? item.price : 0;
@@ -638,8 +639,8 @@
                     card.dataset.category = product.categoria;
                     card.dataset.desc = product.descripcion || '';
                     card.querySelector('h3').textContent = product.nombre;
-                    const image = card.querySelector('img'); image.src = new URL(product.imagen, appRoot).href; image.alt = product.nombre;
-                    image.onerror = () => { image.onerror = null; image.src = new URL('assets/product-placeholder.svg', appRoot).href; };
+                    const image = card.querySelector('img'); api.imagenProducto(image, product.imagen, appRoot); image.alt = product.nombre;
+                    image.onerror = () => { image.onerror = null; image.removeAttribute('srcset'); image.src = new URL('assets/product-placeholder.svg', appRoot).href; };
                     card.querySelector('.btn-add').onclick = () => { if (addToCart(product.nombre, Number(product.precio_catalogo), 1)) showNotification('Producto añadido al carrito.', false); };
                     card.querySelector('.btn-info').onclick = product.nombre === 'The Haus Double'
                         ? () => { window.location.href = new URL('Menú/detalle-producto.html', appRoot).href; }
@@ -673,8 +674,8 @@
                     const title = document.createElement('h3'); title.textContent = product.nombre;
                     const details = { description: product.descripcion || metadata.get(product.nombre)?.description, image: product.imagen || metadata.get(product.nombre)?.image };
                     const image = document.createElement('img'); image.alt = product.nombre;
-                    image.src = details?.image ? new URL(details.image, appRoot).href : new URL('assets/product-placeholder.svg', appRoot).href;
-                    image.onerror = () => { image.onerror = null; image.src = new URL('assets/product-placeholder.svg', appRoot).href; };
+                    api.imagenProducto(image, details?.image || 'assets/product-placeholder.svg', appRoot);
+                    image.onerror = () => { image.onerror = null; image.removeAttribute('srcset'); image.src = new URL('assets/product-placeholder.svg', appRoot).href; };
                     const description = document.createElement('p'); description.textContent = details?.description || '';
                     const price = document.createElement('p'); price.className = 'price'; price.textContent = formatPrice(Number(product.precio_catalogo));
                     const add = document.createElement('button'); add.className = 'btn btn--primary'; add.textContent = 'Añadir al pedido';

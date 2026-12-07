@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     empty();
     lookup.onclick = () => run(() => load(input.value.trim()));
     await run(async () => {
-        api = await import(new URL('assets/generated/supabase-client.js', trackingRoot).href)
+        api = await import(window.burgerhausApiUrl || new URL('assets/generated/supabase-client.js', trackingRoot).href)
             .catch(() => { throw new Error('Supabase no está configurado. Completa .env.local y ejecuta build:supabase.'); });
         user = await api.getUser(); staff = await api.esPersonal(); await list();
         document.querySelector('.track-subtitle').textContent = staff

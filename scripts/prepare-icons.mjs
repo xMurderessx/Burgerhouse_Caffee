@@ -1,7 +1,11 @@
-import {mkdir,copyFile,readdir} from 'node:fs/promises';
-await mkdir('assets/fontawesome/css',{recursive:true});
-await mkdir('assets/fontawesome/webfonts',{recursive:true});
-await copyFile('node_modules/@fortawesome/fontawesome-free/css/all.min.css','assets/fontawesome/css/all.min.css');
-await copyFile('node_modules/@fortawesome/fontawesome-free/LICENSE.txt','assets/fontawesome/LICENSE.txt');
-for(const file of await readdir('node_modules/@fortawesome/fontawesome-free/webfonts')) await copyFile('node_modules/@fortawesome/fontawesome-free/webfonts/'+file,'assets/fontawesome/webfonts/'+file);
-console.log('Font Awesome Free 6.5.1 servido localmente.');
+import{mkdir,copyFile,readFile,writeFile,readdir}from'node:fs/promises';import subsetFont from'subset-font';import{createHash}from'node:crypto';
+const files=['index.html','app.js','styles.css'];for(const dir of['Menú','Usuario','Contacto','Rastreo de pedido'])for(const f of await readdir(dir))if(/\.(html|css|js)$/.test(f))files.push(dir+'/'+f);
+const source=(await Promise.all(files.map(f=>readFile(f,'utf8')))).join('\n');const original=await readFile('node_modules/@fortawesome/fontawesome-free/css/all.min.css','utf8');const icons=new Map();
+for(const m of original.matchAll(/([^{}]+)\{content:"\\([a-f0-9]+)"\}/g))for(const n of m[1].matchAll(/\.fa-([a-z0-9-]+):before/g))if(source.includes('fa-'+n[1])||source.includes("'"+n[1]+"'")||source.includes('"'+n[1]+'"'))icons.set(n[1],m[2]);
+if(!icons.has('cart-shopping')||!icons.has('eye'))throw new Error('Escaneo incompleto de pictogramas.');
+await mkdir('assets/fontawesome/css',{recursive:true});await mkdir('assets/fontawesome/webfonts',{recursive:true});await copyFile('node_modules/@fortawesome/fontawesome-free/LICENSE.txt','assets/fontawesome/LICENSE.txt');
+const text=[...new Set([...icons.values()])].map(c=>String.fromCodePoint(parseInt(c,16))).join('');let css='/*! Font Awesome Free 6.5.1 subset; original licenses in ../LICENSE.txt */\n';
+for(const[type,family,weight]of[['solid','Font Awesome 6 Free',900],['brands','Font Awesome 6 Brands',400]]){const bytes=await subsetFont(await readFile(`node_modules/@fortawesome/fontawesome-free/webfonts/fa-${type}-${weight}.woff2`),text,{targetFormat:'woff2'});const file=`fa-${type}-${weight}-${createHash('sha256').update(bytes).digest('hex').slice(0,10)}.woff2`;await writeFile('assets/fontawesome/webfonts/'+file,bytes);css+=`@font-face{font-family:'${family}';font-style:normal;font-weight:${weight};font-display:swap;src:url('../webfonts/${file}') format('woff2')}`;}
+css+=`.fa,.fas,.fa-solid,.fab,.fa-brands,.far,.fa-regular{font-style:normal;display:inline-block;line-height:1;text-rendering:auto;-webkit-font-smoothing:antialiased}.fa,.fas,.fa-solid{font-family:'Font Awesome 6 Free';font-weight:900}.fab,.fa-brands{font-family:'Font Awesome 6 Brands';font-weight:400}.fa-lg{font-size:1.33333em;vertical-align:-.075em}.fa-2x{font-size:2em}.fa-fw{width:1.25em;text-align:center}.fa-spin{animation:fa-spin 2s infinite linear}@keyframes fa-spin{to{transform:rotate(360deg)}}`;
+for(const[name,unicode]of icons)css+=`.fa-${name}:before{content:"\\${unicode}"}`;
+await writeFile('assets/fontawesome/css/all.min.css',css);console.log(`Font Awesome: ${icons.size} pictogramas conservados, subconjuntos WOFF2 y font-display swap.`);

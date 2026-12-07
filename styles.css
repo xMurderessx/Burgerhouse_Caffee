@@ -90,7 +90,7 @@ a { color: var(--text-color); text-decoration: none; }
 .hamburger.active span:nth-child(2) { opacity: 0; }
 .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 
-.hero { position: relative; height: 70vh; background: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200') center/cover; display: flex; align-items: center; }
+.hero { position: relative; height: 70vh; background: var(--background); display: flex; align-items: center; }
 .hero__overlay { position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
 .hero__container { position: relative; z-index: 1; color: var(--on-brand); text-align: center; }
 .hero__title { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 1rem; }
@@ -255,3 +255,6 @@ button, a, p, h1, h2, h3 { overflow-wrap:break-word; }
 .product-detail__actions { flex-wrap:wrap; }
 .footer__bottom { opacity:1; }
 @media(prefers-reduced-motion:reduce){ *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+
+.hero__image { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center; }
+.hero__picture { position:absolute;inset:0; }

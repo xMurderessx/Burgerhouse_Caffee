@@ -1,5 +1,9 @@
 // Run before styles: first visits are dark, explicit choices survive navigation.
 (() => {
+    const script=new URL(document.currentScript.src);
+    const api=new URL('assets/generated/supabase-client.js',script);
+    api.searchParams.set('v',script.searchParams.get('v')||'local');
+    window.burgerhausApiUrl=api.href;
     let theme = 'dark';
     try { if (localStorage.getItem('burgerhausTheme') === 'light') theme = 'light'; } catch {}
     const apply = value => {

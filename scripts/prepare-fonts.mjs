@@ -1,0 +1,5 @@
+import{mkdir,copyFile,writeFile}from'node:fs/promises';
+await mkdir('assets/fonts',{recursive:true});
+const fonts=[['@fontsource-variable/inter','inter-latin-wght-normal.woff2','Inter',400,700],['@fontsource/playfair-display','playfair-display-latin-700-normal.woff2','Playfair Display',700,700],['@fontsource-variable/dm-sans','dm-sans-latin-wght-normal.woff2','DM Sans',400,700],['@fontsource-variable/space-grotesk','space-grotesk-latin-wght-normal.woff2','Space Grotesk',500,700]];
+const rules=[];for(const[pkg,file,family,min,max]of fonts){await copyFile(`node_modules/${pkg}/files/${file}`,'assets/fonts/'+file);await copyFile(`node_modules/${pkg}/LICENSE`,`assets/fonts/${family.replaceAll(' ','-')}-LICENSE.txt`);rules.push(`@font-face{font-family:'${family}';font-style:normal;font-weight:${min===max?min:min+' '+max};font-display:swap;src:url('./${file}') format('woff2')}`);}
+await writeFile('assets/fonts/site-fonts.css',rules.slice(0,2).join('\n'));await writeFile('assets/fonts/tracking-fonts.css',rules.slice(2).join('\n'));

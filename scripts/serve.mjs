@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 const root = resolve('.');
 const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.svg':'image/svg+xml', '.ico':'image/x-icon' };
-Object.assign(types,{'.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.json':'application/json; charset=utf-8'});
+Object.assign(types,{'.avif':'image/avif','.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.json':'application/json; charset=utf-8'});
 const server = createServer(async (req,res) => {
   try {
     if (!['GET','HEAD'].includes(req.method)) { res.writeHead(405); res.end(); return; }
     const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
-    const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
+    const file = resolve(root, '.' + (pathname.endsWith('/') ? pathname+'index.html' : pathname));
     const relative = file.slice(root.length + 1);
     if (!file.startsWith(root + sep) || relative.split(/[\\/]/).some(part => part.startsWith('.')) || /^(node_modules|lib|scripts|supabase)([\\/]|$)/.test(relative) || !types[extname(file)]) {
       res.writeHead(404); res.end('No encontrado'); return;

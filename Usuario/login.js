@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const reset=document.createElement('form');reset.hidden=true;reset.innerHTML='<h2>Nueva contraseña</h2><label>Nueva contraseña<input id="new-password" type="password" minlength="8" required autocomplete="new-password"></label><label>Confirmar contraseña<input id="confirm-password" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn btn--primary" type="submit">Guardar contraseña</button>';
     feedback.before(reset);
     reset.querySelector('[type=submit]').disabled = true;
-    const client=import(new URL('assets/generated/supabase-client.js',authRoot).href);
+    const client=import(window.burgerhausApiUrl || new URL('assets/generated/supabase-client.js',authRoot).href);
     client.then(({supabase,authErrorMessage,authDiagnostics,authCallback})=>{
       describeError = authErrorMessage;
       retryDelay = () => {
