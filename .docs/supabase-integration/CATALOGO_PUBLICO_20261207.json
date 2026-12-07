@@ -1,0 +1,88 @@
+{
+  "time": "2026-12-07T18:40:12.894Z",
+  "base": "https://xmurderessx.github.io/Burgerhouse_Caffee/",
+  "results": [
+    {
+      "path": "index.html",
+      "width": 1440,
+      "catalogReady": true,
+      "noOverflow": true
+    },
+    {
+      "path": "Menú/hamburguesas.html",
+      "width": 1440,
+      "catalogReady": true,
+      "noOverflow": true
+    },
+    {
+      "path": "Menú/combos.html",
+      "width": 1440,
+      "catalogReady": true,
+      "noOverflow": true
+    },
+    {
+      "path": "Menú/bebidas.html",
+      "width": 1440,
+      "catalogReady": true,
+      "noOverflow": true
+    },
+    {
+      "path": "Menú/acompanamientos.html",
+      "width": 1440,
+      "catalogReady": true,
+      "noOverflow": true
+    },
+    {
+      "path": "Menú/detalle-producto.html",
+      "width": 1440,
+      "catalogReady": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "metadataMatches": true,
+      "missingContactRejected": true
+    },
+    {
+      "path": "index.html",
+      "width": 390,
+      "catalogReady": true,
+      "noOverflow": true
+    },
+    {
+      "path": "Menú/hamburguesas.html",
+      "width": 390,
+      "catalogReady": true,
+      "noOverflow": true
+    },
+    {
+      "path": "Menú/combos.html",
+      "width": 390,
+      "catalogReady": true,
+      "noOverflow": true
+    },
+    {
+      "path": "Menú/bebidas.html",
+      "width": 390,
+      "catalogReady": true,
+      "noOverflow": true
+    },
+    {
+      "path": "Menú/acompanamientos.html",
+      "width": 390,
+      "catalogReady": true,
+      "noOverflow": true
+    },
+    {
+      "path": "Menú/detalle-producto.html",
+      "width": 390,
+      "catalogReady": true,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "metadataMatches": true,
+      "missingContactRejected": true
+    }
+  ]
+}

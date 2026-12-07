@@ -1,0 +1,106 @@
+{
+  "time": "2026-12-07T18:38:38.724Z",
+  "base": "https://xmurderessx.github.io/Burgerhouse_Caffee/",
+  "results": [
+    {
+      "name": "Versión publicada incluye Reintentar",
+      "passed": true
+    },
+    {
+      "name": "Catálogo real y controles habilitados",
+      "passed": true
+    },
+    {
+      "name": "Aumentar, disminuir y eliminar",
+      "passed": true
+    },
+    {
+      "name": "Subtotal, envío y total",
+      "passed": true
+    },
+    {
+      "name": "Nombre y teléfono obligatorios",
+      "passed": true
+    },
+    {
+      "name": "Error conserva carrito",
+      "passed": true
+    },
+    {
+      "name": "Un único pedido ante doble clic",
+      "passed": true
+    },
+    {
+      "name": "Total real coincide",
+      "passed": true
+    },
+    {
+      "name": "Sin cebolla guardado",
+      "passed": true
+    },
+    {
+      "name": "Confirmación muestra código real",
+      "passed": true
+    },
+    {
+      "name": "Carrito vacío tras éxito",
+      "passed": true
+    },
+    {
+      "name": "Registro REST real coincide",
+      "passed": true
+    },
+    {
+      "name": "Otro invitado no lee ni cancela pedido",
+      "passed": true
+    },
+    {
+      "name": "Pedido QA cancelado",
+      "passed": true
+    }
+  ],
+  "order": {
+    "id": "031733ef-42c0-4047-a900-76684599cfc3",
+    "code": "BH-031733EF42C04047A90076684599CFC3",
+    "date": "2026-12-07T18:38:30.971953+00:00",
+    "total": 215,
+    "shipping": 15,
+    "details": [
+      {
+        "cantidad": 1,
+        "producto": {
+          "nombre": "The Haus Double"
+        },
+        "pedido_id": "031733ef-42c0-4047-a900-76684599cfc3",
+        "id_detalle": "4b7bdd71-bfdb-4166-9518-6fadff71ddc3",
+        "producto_id": "22e25130-d7e7-4948-b45e-29a79ca3cb08",
+        "precio_aplicado": 90,
+        "personalizaciones": [
+          "sin_cebolla"
+        ]
+      },
+      {
+        "cantidad": 2,
+        "producto": {
+          "nombre": "Doble Cheese Burger"
+        },
+        "pedido_id": "031733ef-42c0-4047-a900-76684599cfc3",
+        "id_detalle": "873ee223-3d57-4c85-ab26-0178e1cf5c41",
+        "producto_id": "5691a29d-2148-4a9d-a417-de7f2d93980b",
+        "precio_aplicado": 45,
+        "personalizaciones": []
+      },
+      {
+        "cantidad": 1,
+        "producto": {
+          "nombre": "Hamburguesa Clásica"
+        },
+        "pedido_id": "031733ef-42c0-4047-a900-76684599cfc3",
+        "id_detalle": "ed875a25-5feb-49ce-ba47-38a1645b02b0",
+        "producto_id": "f6c3d9ac-5761-4af8-8b58-e2da7740db7a",
+        "precio_aplicado": 35,
+        "personalizaciones": []
+      }
+    ]
+  }
+}

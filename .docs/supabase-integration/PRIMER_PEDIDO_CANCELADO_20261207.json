@@ -1,0 +1,82 @@
+{
+  "time": "2026-12-07T18:37:36.840Z",
+  "base": "https://xmurderessx.github.io/Burgerhouse_Caffee/",
+  "results": [
+    {
+      "name": "Versión publicada incluye Reintentar",
+      "passed": true
+    },
+    {
+      "name": "Catálogo real y controles habilitados",
+      "passed": true
+    },
+    {
+      "name": "Aumentar, disminuir y eliminar",
+      "passed": true
+    },
+    {
+      "name": "Subtotal, envío y total",
+      "passed": true
+    },
+    {
+      "name": "Nombre y teléfono obligatorios",
+      "passed": true
+    },
+    {
+      "name": "Error conserva carrito",
+      "passed": true
+    },
+    {
+      "name": "Un único pedido ante doble clic",
+      "passed": true
+    },
+    {
+      "name": "Pedido QA cancelado",
+      "passed": true
+    }
+  ],
+  "order": {
+    "id": "21175005-7105-4fd2-b5e4-1c3707ddf33b",
+    "code": "BH-2117500571054FD2B5E41C3707DDF33B",
+    "date": "2026-12-07T18:37:31.644099+00:00",
+    "total": 215,
+    "shipping": 15,
+    "details": [
+      {
+        "cantidad": 1,
+        "producto": {
+          "nombre": "The Haus Double"
+        },
+        "pedido_id": "21175005-7105-4fd2-b5e4-1c3707ddf33b",
+        "id_detalle": "0d857fea-e194-4b64-b2b9-75088201ef27",
+        "producto_id": "22e25130-d7e7-4948-b45e-29a79ca3cb08",
+        "precio_aplicado": 90,
+        "personalizaciones": [
+          "sin_cebolla"
+        ]
+      },
+      {
+        "cantidad": 2,
+        "producto": {
+          "nombre": "Doble Cheese Burger"
+        },
+        "pedido_id": "21175005-7105-4fd2-b5e4-1c3707ddf33b",
+        "id_detalle": "50944c2d-2790-4e93-b7cc-c6cb9b7c11e5",
+        "producto_id": "5691a29d-2148-4a9d-a417-de7f2d93980b",
+        "precio_aplicado": 45,
+        "personalizaciones": []
+      },
+      {
+        "cantidad": 1,
+        "producto": {
+          "nombre": "Hamburguesa Clásica"
+        },
+        "pedido_id": "21175005-7105-4fd2-b5e4-1c3707ddf33b",
+        "id_detalle": "901bdf34-96ae-4faf-a19a-a828719b1539",
+        "producto_id": "f6c3d9ac-5761-4af8-8b58-e2da7740db7a",
+        "precio_aplicado": 35,
+        "personalizaciones": []
+      }
+    ]
+  }
+}

@@ -28,13 +28,13 @@ try{
  await timeout.context.route('**/rest/v1/producto*',async route=>{await delayed;await route.fulfill({status:200,contentType:'application/json',body:'[]'});});
  await timeout.page.goto(base,{waitUntil:'domcontentloaded'});await timeout.page.locator('#menu-loading-status').waitFor();
  await timeout.page.locator('#menu-loading-status[data-state="error"]').waitFor({timeout:25000});
- check('Carga no queda indefinida: plazo de 20 segundos',(await timeout.page.locator('#menu-loading-status').textContent()).includes('tardando demasiado')&&await timeout.page.locator('#menu-grid').getAttribute('aria-busy')==='false');
+ check('Carga no queda indefinida: plazo máximo de 20 segundos',(await timeout.page.locator('#menu-loading-status').textContent()).includes('No pudimos cargar el menú')&&await timeout.page.locator('#menu-grid').getAttribute('aria-busy')==='false');
  lateResponse();await timeout.page.waitForTimeout(500);
  check('Respuesta tardía no activa controles después del error',await timeout.page.locator('.btn-add:enabled').count()===0&&await timeout.page.locator('#menu-loading-status').getAttribute('data-state')==='error');
  await timeout.context.close();check('Sin excepciones JavaScript',errors.length===0);
 }finally{
  await browser.close();await mkdir('.docs/supabase-integration',{recursive:true});
  const suffix=new URL(base).hostname==='127.0.0.1'?'LOCAL':'PUBLICO';
- await writeFile(`.docs/supabase-integration/UX_CARGA_${suffix}_20261130.json`,JSON.stringify({time:new Date().toISOString(),base,results,errors},null,2));
+ await writeFile(`.docs/supabase-integration/UX_CARGA_${suffix}_20261207.json`,JSON.stringify({time:new Date().toISOString(),base,results,errors},null,2));
  console.log(JSON.stringify({base,passed:results.length,errors}));
 }

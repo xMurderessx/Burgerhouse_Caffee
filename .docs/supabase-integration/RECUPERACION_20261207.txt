@@ -1,0 +1,121 @@
+Burgerhaus & Café — recuperación y pruebas del 7 de diciembre de 2026
+
+Resultado: catálogo y compra como invitado verificados en
+https://xmurderessx.github.io/Burgerhouse_Caffee/
+Código funcional publicado inicialmente: 22401c831659df5b4f66eb3017b7d2de45f514cb.
+Actions: https://github.com/xMurderessx/Burgerhouse_Caffee/actions/runs/47892605044
+
+CAUSA COMPROBADA Y LÍMITES DEL DIAGNÓSTICO
+Google y Cloudflare devolvían Status 3 (NXDOMAIN). La consulta real falló con
+ENOTFOUND. La CLI autenticada confirmó el proyecto existente burgerhaus-cafe,
+ref bioaxsjlbfhsgpwtuoqb, vinculado al directorio. Durante esta sesión el estado
+pasó de COMING_UP a RESTORING y después a ACTIVE_HEALTHY. Posteriormente ambos
+resolutores devolvieron Status 0 y direcciones A; REST volvió a responder.
+El bloqueo fue la indisponibilidad del dominio/API durante la recuperación del
+proyecto, no un fallo de GitHub Pages. No se inició una restauración desde este
+agente. No se dispone del historial administrativo que explique quién la inició
+ni permita atribuir la indisponibilidad original a una pausa automática.
+
+La clave pública fue comparada en memoria con las claves oficiales mediante CLI:
+coincide. Las dos variables Actions coinciden con .env.local, y el archivo público
+contiene la misma URL y clave. No fue necesario cambiar variables ni credenciales.
+No se abrió visualmente la pantalla Connect: la verificación se hizo con metadatos
+administrativos, clave oficial y solicitudes reales al proyecto vinculado.
+
+CAMBIOS
+app.js: botón Reintentar sin recarga, estados accesibles y diagnóstico sin claves.
+lib/supabase-api.js: tres consultas como máximo, 5 segundos por intento y pausas
+de 500/1000 ms. Se desactiva el reintento adicional del SDK para evitar multiplicar
+solicitudes. Se conserva el plazo general de 20 segundos y el bloqueo sin catálogo.
+scripts/supabase-config.mjs: validación de formato de clave pública más estricta.
+scripts/check-supabase.mjs: exige productos disponibles y plazos de consulta.
+.github/workflows/pages.yml: comprueba Auth, catálogo real y acceso anónimo antes
+de compilar/publicar; si Supabase falla, no sustituye el despliegue existente.
+scripts/github-pages.mjs: auditoría de variables y bundle público sin imprimir claves.
+scripts/test-local.mjs y scripts/test-menu-loading.mjs: fixtures y verificaciones
+adaptados a la validación y recuperación actuales.
+Nuevos verificadores: test-menu-retry.mjs, test-public-catalog-20261207.mjs y
+test-public-purchase-20261207.mjs. Este último crea un pedido y requiere autorización
+explícita antes de volver a ejecutarse en producción.
+No se modificaron CSS, imágenes, plantillas visuales, tablas, funciones SQL ni RLS.
+
+PRUEBAS REALES
+npm test: carrito, precios, cantidades, variantes, Auth controlado, sintaxis,
+bundle, 51 comprobaciones PostgreSQL WASM y cuatro comprobaciones de tiempos.
+Las comprobaciones WASM son locales; no equivalen a pruebas de Auth remoto.
+npm run build:pages: artefacto generado y publicado por Actions con éxito.
+check:supabase: Auth y producto responden; visitante sin acceso a pedidos.
+Navegador Edge/Chromium automatizado en contextos limpios, página pública:
+16 productos y botones habilitados; seis rutas en 1440 y 390 px sin desbordamiento;
+nombre, precio, descripción, imagen, categoría y disponibilidad coinciden con la
+fuente de catálogo conservada; rechaza nombre/teléfono vacíos en la API cliente.
+Diez comprobaciones públicas de carga, error controlado, espera máxima y ausencia
+de excepciones JS. Prueba local: tres HTTP 503, Añadir bloqueado y Reintentar consulta
+otras tres veces sin recarga. Las respuestas de fallo fueron interceptadas; los
+productos y el pedido exitoso provinieron del Supabase real, sin catálogo simulado.
+
+COMPRA Y EVIDENCIAS
+Recorrido completo final: 2026-12-07, 14:38 hora de Bolivia (18:38 UTC).
+Pedido: 031733ef-42c0-4047-a900-76684599cfc3
+Código: BH-031733EF42C04047A90076684599CFC3
+Productos: 2 Doble Cheese Burger a Bs.45, 1 Hamburguesa Clásica a Bs.35,
+1 The Haus Double a Bs.90, con sin_cebolla.
+Productos Bs.215 + envío Bs.15 = importe final Bs.230.
+La columna pedido.total conserva el subtotal de productos; costo_envio es separado.
+Se comprobó aumentar, disminuir, eliminar, añadir desde detalle y catálogo,
+contacto obligatorio, fallo de guardado conservando carrito, doble clic sin duplicar,
+confirmación con código real y vaciado solo después del guardado verificado.
+Otro invitado no pudo leer ni cancelar el pedido.
+Consulta real pg_class: RLS activo en cliente, producto, pedido, detalle_pedido y
+personal. pg_policies conserva cliente_propio, detalle_propio, pedido_propio,
+personal_detalles, personal_pedidos y catalogo_lectura.
+
+evidencias-20261207/01-catalogo.png: productos públicos y controles habilitados.
+02-carrito.png: cantidades y desglose.
+03-checkout.png: formulario y datos exclusivamente ficticios.
+04-confirmacion.png: registro exitoso, código y total real.
+05-registro-supabase-rest.png: captura de respuesta REST auténtica del mismo pedido,
+con identificador, fecha, subtotal, envío y líneas; no es captura del Dashboard.
+resultados.json enlaza estas evidencias con el mismo identificador.
+
+El primer recorrido creó 21175005-7105-4fd2-b5e4-1c3707ddf33b; su verificador se
+detuvo por interpretar total como importe con envío. Se corrigió el verificador,
+se obtuvo autorización adicional y se completó el segundo recorrido.
+Ambos pedidos fueron cancelados y el estado cancelado fue confirmado por consulta
+SQL de solo lectura. Se conservaron sus registros como trazabilidad de pruebas.
+No se realizaron cobros. No se modificaron compras o usuarios preexistentes.
+
+RECUPERACIÓN SI VUELVE A OCURRIR
+1. Abrir https://supabase.com/dashboard/project/bioaxsjlbfhsgpwtuoqb .
+   Si figura Paused, pulsar Resume project y confirmar. Esperar ACTIVE_HEALTHY.
+   Si permanece Restoring o Coming up, revisar incidencias y contactar soporte;
+   no borrar ni crear un proyecto sustituto.
+2. En Connect copiar Project URL; en Settings > API Keys copiar la publishable.
+   No copiar service_role, secret, contraseña de base ni token de cuenta.
+3. Si cambiaron oficialmente, actualizar .env.local y en GitHub abrir
+   https://github.com/xMurderessx/Burgerhouse_Caffee/settings/variables/actions
+   Editar SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY del mismo proyecto y guardar.
+   No es necesario cambiar estas variables ahora: coincidieron en la auditoría.
+4. En PowerShell ejecutar npm.cmd run check:supabase. Debe consultar productos.
+   npm.cmd evita el bloqueo de npm.ps1 por la política de ejecución de este equipo.
+5. Ejecutar npm.cmd test y npm.cmd run build:pages. En Actions seleccionar
+   Publicar Burgerhaus en GitHub Pages > Run workflow > main > Run workflow.
+   Comprobar success y SHA, abrir el enlace público en una ventana privada y
+   verificar catálogo y carrito. No repetir pedidos productivos sin autorización.
+6. Para revisar el registro de evidencia manualmente: Table Editor > pedido,
+   filtrar id_pedido por 031733ef-42c0-4047-a900-76684599cfc3; abrir detalle_pedido
+   filtrando pedido_id por el mismo UUID. Ahora aparecerá cancelado, como corresponde.
+
+DISPONIBILIDAD Y PLAN
+No se comprobó el plan de facturación de la organización ni el motivo histórico de
+la restauración. Supabase documenta pausas por baja actividad durante siete días
+en Free y ausencia de pausa por inactividad en planes pagos. Revisar Billing y
+los correos de aviso. Para disponibilidad de producción valorar un plan pago;
+no se compró ningún plan ni se implementaron pings artificiales.
+Documentación: https://supabase.com/docs/guides/platform/free-project-pausing
+Diagnóstico rápido: CLI projects list, check:supabase y estado del catálogo público.
+
+PENDIENTES MANUALES
+No hay intervención necesaria para comprar tras estas verificaciones. Para conocer
+la causa histórica exacta de la restauración, revisar el historial de la cuenta,
+correos de pausa, Billing o soporte. No se garantiza disponibilidad futura del plan.
