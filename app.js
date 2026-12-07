@@ -369,15 +369,52 @@
             elements.cartItemsContainer.addEventListener('click', handleCartControl);
         }
 
+        const cartBackground = new Map();
+        function closeCart() {
+            if (!elements.cartDrawer) return;
+            elements.cartDrawer.classList.remove('open');
+            elements.cartDrawer.inert = true;
+            elements.cartDrawer.setAttribute('aria-hidden', 'true');
+            for (const [node, previous] of cartBackground) node.inert = previous;
+            cartBackground.clear();
+            elements.cartToggleButton?.setAttribute('aria-expanded', 'false');
+            elements.cartToggleButton?.focus();
+        }
+        if (elements.cartDrawer) {
+            elements.cartDrawer.inert = true;
+            elements.cartDrawer.setAttribute('aria-hidden', 'true');
+            elements.cartDrawer.setAttribute('role', 'dialog');
+            elements.cartDrawer.setAttribute('aria-modal', 'true');
+            elements.cartDrawer.setAttribute('aria-label', 'Carrito de compras');
+            elements.cartCloseButton?.setAttribute('aria-label', 'Cerrar carrito');
+            document.addEventListener('keydown', event => {
+                if (!elements.cartDrawer.classList.contains('open')) return;
+                if (event.key === 'Escape') { event.preventDefault(); closeCart(); }
+                if (event.key !== 'Tab') return;
+                const controls = [...elements.cartDrawer.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled)')].filter(el => el.getClientRects().length);
+                const first = controls[0], last = controls.at(-1);
+                if (!elements.cartDrawer.contains(document.activeElement) || (!event.shiftKey && document.activeElement === last)) { event.preventDefault(); first?.focus(); }
+                else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+            });
+        }
+
         if (elements.cartToggleButton && elements.cartDrawer) {
             elements.cartToggleButton.addEventListener('click', function () {
+                elements.cartDrawer.inert = false;
+                elements.cartDrawer.setAttribute('aria-hidden', 'false');
                 elements.cartDrawer.classList.add('open');
+                for (const node of document.body.children) {
+                    if (node === elements.cartDrawer || node.contains(elements.cartDrawer) || node === elements.notificationContainer || node.tagName === 'SCRIPT') continue;
+                    cartBackground.set(node, node.inert); node.inert = true;
+                }
+                elements.cartToggleButton.setAttribute('aria-expanded', 'true');
+                elements.cartCloseButton?.focus();
             });
         }
 
         if (elements.cartCloseButton && elements.cartDrawer) {
             elements.cartCloseButton.addEventListener('click', function () {
-                elements.cartDrawer.classList.remove('open');
+                closeCart();
             });
         }
 
@@ -392,7 +429,7 @@
                 if (elements.cartError) elements.cartError.classList.add('hidden');
                 try { if (!validateCart) throw new Error('Espera a que se cargue el catálogo.'); validateCart(cart, catalogProducts); }
                 catch (error) { showNotification(error.message, true); return; }
-                if (elements.cartDrawer) elements.cartDrawer.classList.remove('open');
+                closeCart();
 
                 if (!openDialog(elements.checkoutModal)) {
                     showNotification('No fue posible abrir el formulario de pago.', true);
