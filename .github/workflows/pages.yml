@@ -21,6 +21,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Verificar servicio y catálogo real antes de publicar
+        run: npm run check:supabase
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
       - run: npm run build:pages
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}

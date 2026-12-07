@@ -14,7 +14,17 @@ async function api(path, method='GET', body) {
   if(!response.ok) throw new Error(`${method} ${path}: HTTP ${response.status} ${data.message}`);
   return data;
 }
-if(process.argv[2]==='configure') {
+if(process.argv[2]==='audit') {
+  const {url,key}=getSupabaseConfig();
+  const variables={};
+  for(const name of ['SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY']) {
+    const row=await api(`/actions/variables/${name}`);
+    variables[name]={matchesLocal:row.value===(name==='SUPABASE_URL'?url:key)};
+  }
+  const response=await fetch('https://xmurderessx.github.io/Burgerhouse_Caffee/assets/generated/supabase-client.js',{cache:'no-store'});
+  const body=await response.text();
+  console.log(JSON.stringify({variables,published:{http:response.status,urlMatches:body.includes(url),publicKeyMatches:body.includes(key)}},null,2));
+} else if(process.argv[2]==='configure') {
   const {url,key}=getSupabaseConfig();
   for(const [name,value] of Object.entries({SUPABASE_URL:url,SUPABASE_PUBLISHABLE_KEY:key})) {
     try { await api(`/actions/variables/${name}`,'PATCH',{name,value}); }

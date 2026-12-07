@@ -11,7 +11,7 @@ for (const file of files) execFileSync(process.execPath,['--check',file],{stdio:
 process.env.SUPABASE_URL = 'https://example.supabase.co';
 process.env.SUPABASE_PUBLISHABLE_KEY = 'sb_secret_invalid';
 assert.throws(getSupabaseConfig, /publishable/);
-process.env.SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_validation_only';
+process.env.SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_validation_only_fixture';
 const {url,key} = getSupabaseConfig();
 await build({entryPoints:['./lib/supabase-api.js'],bundle:true,format:'esm',platform:'browser',write:false,define:{__SUPABASE_URL__:JSON.stringify(url),__SUPABASE_PUBLISHABLE_KEY__:JSON.stringify(key)}});
 execFileSync(process.execPath,['.docs/supabase-integration/verificar-sql.mjs'],{stdio:'inherit',windowsHide:true});

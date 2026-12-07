@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-07T18:35:40.408Z",
+  "scope": "Local, errores HTTP controlados; no prueba compra real",
+  "results": [
+    "Tres intentos automáticos ante HTTP 503",
+    "Añadir bloqueado sin conexión válida",
+    "Reintentar consulta sin recargar"
+  ]
+}

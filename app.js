@@ -563,6 +563,17 @@
         menuStatus.setAttribute('role', 'status'); menuStatus.setAttribute('aria-live', 'polite');
         menuStatus.textContent = 'Cargando nuestro menú…';
         if (menuHost) { menuHost.before(menuStatus); menuHost.setAttribute('aria-busy', 'true'); }
+        const retryMenu = document.createElement('button');
+        retryMenu.type = 'button'; retryMenu.className = 'btn btn--secondary';
+        retryMenu.textContent = 'Reintentar'; retryMenu.hidden = true;
+        menuStatus.after(retryMenu);
+        retryMenu.onclick = () => refreshMenu();
+        function refreshMenu() {
+        retryMenu.hidden = true;
+        menuStatus.hidden = false; menuStatus.dataset.state = 'loading';
+        menuStatus.setAttribute('role', 'status');
+        menuStatus.textContent = 'Cargando nuestro menú…';
+        menuHost?.setAttribute('aria-busy', 'true');
         let menuTimeout;
         const menuRequest = loadApi().then(async api => ({ api, products: await api.catalogo() }));
         const menuDeadline = new Promise((_, reject) => {
@@ -698,7 +709,9 @@
             }
         }).catch(error => {
             if (document.body.dataset.catalogReady !== 'true') {
-                menuStatus.textContent = error.message.includes('tardando') ? error.message : 'No pudimos cargar el menú. Comprueba tu conexión y recarga la página.';
+                menuStatus.textContent = 'No pudimos cargar el menú. Comprueba tu conexión y pulsa Reintentar.';
+                retryMenu.hidden = false;
+                console.warn('Catálogo no disponible', { name: error.name, time: new Date().toISOString() });
                 menuStatus.dataset.state = 'error'; menuStatus.setAttribute('role', 'alert');
                 menuHost?.setAttribute('aria-busy', 'false');
             }
@@ -707,6 +720,8 @@
             if (grid && !productCards.length) { const message = document.createElement('p'); message.textContent = failureMessage; grid.replaceChildren(message); }
             showNotification(failureMessage, true);
         });
+        }
+        refreshMenu();
     }
 
     if (document.readyState === 'loading') {
