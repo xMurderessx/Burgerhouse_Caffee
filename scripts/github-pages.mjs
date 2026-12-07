@@ -14,7 +14,10 @@ async function api(path, method='GET', body) {
   if(!response.ok) throw new Error(`${method} ${path}: HTTP ${response.status} ${data.message}`);
   return data;
 }
-if(process.argv[2]==='audit') {
+if(process.argv[2]==='dispatch') {
+  await api('/actions/workflows/pages.yml/dispatches','POST',{ref:'main'});
+  console.log('Publicación de main solicitada.');
+} else if(process.argv[2]==='audit') {
   const {url,key}=getSupabaseConfig();
   const variables={};
   for(const name of ['SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY']) {

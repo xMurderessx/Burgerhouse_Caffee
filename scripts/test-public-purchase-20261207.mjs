@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 const base='https://xmurderessx.github.io/Burgerhouse_Caffee/';
 const folder=process.env.QA_EVIDENCE_DIR || '.docs/supabase-integration/evidencias-20261207';
+if(process.env.QA_REGISTERED_ACCOUNT==='yes'&&!folder.startsWith('.npm-cache/'))throw new Error('Las sesiones de prueba deben guardarse en la carpeta privada ignorada.');
 await mkdir(folder,{recursive:true});
 const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
 const results=[]; let order,id,page;
@@ -51,8 +52,9 @@ try {
  check('Error conserva carrito',JSON.stringify(await cart())===JSON.stringify(draft));
  await page.unroute('**/rest/v1/rpc/crear_pedido_contacto',fail);
  await page.locator('#checkout-form [type="submit"]').evaluate(e=>{e.click();e.click();});
- await page.waitForURL(/orderId=/);await page.getByText('Datos consultados y verificados.',{exact:true}).waitFor();
+ await page.waitForURL(/orderId=/,{waitUntil:'domcontentloaded'});
  id=new URL(page.url()).searchParams.get('orderId');
+ await page.getByText('Datos consultados y verificados.',{exact:true}).waitFor();
  const saved=await page.evaluate(async({apiUrl,id})=>{const api=await import(apiUrl);return {order:await api.pedido(id),orders:await api.pedidos()};},{apiUrl,id});
  order=saved.order;
  check('Un único pedido ante doble clic',saved.orders.length===1);
@@ -74,6 +76,7 @@ try {
  const isolated=await other.evaluate(async({apiUrl,id})=>{const api=await import(apiUrl);await api.asegurarClienteCompra();const r=await api.supabase.from('pedido').select('id_pedido').eq('id_pedido',id);const cancel=await api.supabase.rpc('cancelar_pedido',{p_pedido:id});return r.data?.length===0&&!!cancel.error;},{apiUrl,id});
  check('Otro invitado no lee ni cancela pedido',isolated);await stranger.close();
 } finally {
+ if(!id&&page?.url().includes('orderId='))id=new URL(page.url()).searchParams.get('orderId');
  if(id&&page){const cancelled=await page.evaluate(async({apiUrl,id})=>{const api=await import(apiUrl);return await api.cancelarPedido(id);},{apiUrl,id});check('Pedido QA cancelado',cancelled.estado==='cancelado');}
  await browser.close();
  await writeFile(folder+'/resultados.json',JSON.stringify({time:new Date().toISOString(),base,results,order:order?{id:order.id_pedido,code:order.codigo,date:order.fecha_hora,total:order.total,shipping:order.costo_envio,details:order.detalle_pedido}:null},null,2));
