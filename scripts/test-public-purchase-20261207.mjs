@@ -2,7 +2,7 @@ import {chromium} from 'playwright-core';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 const base='https://xmurderessx.github.io/Burgerhouse_Caffee/';
-const folder='.docs/supabase-integration/evidencias-20261207';
+const folder=process.env.QA_EVIDENCE_DIR || '.docs/supabase-integration/evidencias-20261207';
 await mkdir(folder,{recursive:true});
 const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
 const results=[]; let order,id,page;
@@ -54,13 +54,15 @@ try {
  check('Confirmación muestra código real',(await page.locator('.status-note').textContent()).includes(order.codigo));
  check('Carrito vacío tras éxito',(await cart()).length===0);
  await page.screenshot({path:folder+'/04-confirmacion.png',fullPage:true});
+ await page.reload();await page.getByText('Datos consultados y verificados.',{exact:true}).waitFor();
+ check('Pedido persiste después de recargar',(await page.locator('.status-note').textContent()).includes(order.codigo));
  const session=await page.evaluate(async apiUrl=>{const api=await import(apiUrl);return (await api.supabase.auth.getSession()).data.session;},apiUrl);
  const recordContext=await browser.newContext({viewport:{width:1440,height:1000},extraHTTPHeaders:{apikey:process.env.SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${session.access_token}`}});
  const recordPage=await recordContext.newPage();
  const response=await recordPage.goto(`${process.env.SUPABASE_URL}/rest/v1/pedido?id_pedido=eq.${id}&select=id_pedido,codigo,fecha_hora,total,costo_envio,estado,detalle_pedido(producto_id,cantidad,precio_aplicado,personalizaciones)`);
  check('Registro REST real coincide',response.ok()&&(await response.json())[0].id_pedido===id);
  await recordPage.screenshot({path:folder+'/05-registro-supabase-rest.png',fullPage:true});await recordContext.close();
- const stranger=await browser.newContext();const other=await stranger.newPage();await other.goto(base);
+ const stranger=await browser.newContext();const other=await stranger.newPage();await other.goto(base,{waitUntil:'domcontentloaded'});
  const isolated=await other.evaluate(async({apiUrl,id})=>{const api=await import(apiUrl);await api.asegurarClienteCompra();const r=await api.supabase.from('pedido').select('id_pedido').eq('id_pedido',id);const cancel=await api.supabase.rpc('cancelar_pedido',{p_pedido:id});return r.data?.length===0&&!!cancel.error;},{apiUrl,id});
  check('Otro invitado no lee ni cancela pedido',isolated);await stranger.close();
 } finally {
